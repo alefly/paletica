@@ -3,3 +3,5 @@
 /data/
 *.log
 /paletica.env
+
+__pycache__/

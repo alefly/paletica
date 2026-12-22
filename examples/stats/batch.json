@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "playerId": "0b8f6c1e-5d0a-4f0e-9a53-3c1d5a7e2f10",
+  "platform": "ios",
+  "appVersion": "1.0.0+1",
+  "sentAt": "2026-12-22T18:05:00Z",
+  "events": [
+    { "id": "6f1c0f0a-93b5-4d57-8a5e-0d5a1f3b7c01", "type": "app_open", "at": "2026-12-22T18:00:00Z" },
+    { "id": "6f1c0f0a-93b5-4d57-8a5e-0d5a1f3b7c02", "type": "level_start", "at": "2026-12-22T18:00:10Z",
+      "level": 1, "levelId": "lvl_tulips_01", "partId": "s1", "parts": 5, "replay": false },
+    { "id": "6f1c0f0a-93b5-4d57-8a5e-0d5a1f3b7c03", "type": "level_check", "at": "2026-12-22T18:01:02Z",
+      "level": 1, "levelId": "lvl_tulips_01", "partId": "s1", "parts": 5, "replay": false,
+      "score": 98.41, "stars": 2, "seconds": 52 },
+    { "id": "6f1c0f0a-93b5-4d57-8a5e-0d5a1f3b7c04", "type": "ad_error", "at": "2026-12-22T18:02:00Z",
+      "stage": "load", "code": 3, "message": "Network error" },
+    { "id": "6f1c0f0a-93b5-4d57-8a5e-0d5a1f3b7c05", "type": "level_error", "at": "2026-12-22T18:03:00Z",
+      "stage": "image", "level": 2, "levelId": "lvl_sunset_01", "message": "HTTP 404" }
+  ]
+}

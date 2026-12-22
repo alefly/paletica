@@ -20,6 +20,7 @@ git merge-base --is-ancestor HEAD "$TARGET" || { echo 'main diverged from origin
 git merge --ff-only "$TARGET"
 APPLIED="$(cat bin/.autoupdate-applied 2>/dev/null || true)"
 if [[ "$APPLIED" == "$TARGET" ]]; then echo "Already applied $TARGET"; exit 0; fi
+DB_URL="$(sed -n 's/^PALETICA_DATABASE_URL=//p' paletica.env | tail -n 1 | tr -d '\r')"
 LISTEN_ADDR="$(sed -n 's/^PALETICA_LISTEN=//p' paletica.env | tail -n 1)"
 CONTENT_DIR="$(sed -n 's/^PALETICA_RESOURCES=//p' paletica.env | tail -n 1)"
 LISTEN_ADDR="${LISTEN_ADDR:-127.0.0.1:8092}"
@@ -85,6 +86,7 @@ if [[ "$REBUILD" == 1 ]]; then
   "$GO_BIN" test ./...
   "$GO_BIN" vet ./...
   CGO_ENABLED=0 "$GO_BIN" build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o "$WORK/paletica" ./cmd/paletica
+  if [[ -n "$DB_URL" ]]; then PALETICA_DATABASE_URL="$DB_URL" "$WORK/paletica" migrate; fi
   CURRENT="$(tr -d '\r\n' < "$CONTENT_DIR/current")"
   [[ "$CURRENT" =~ ^[a-f0-9]{64}$ ]] || { echo 'Invalid active catalog pointer.' >&2; exit 1; }
   "$WORK/paletica" validate --source "$CONTENT_DIR/releases/$CURRENT" --previous "$CONTENT_DIR"

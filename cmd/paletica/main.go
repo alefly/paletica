@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"paletica/internal/catalog"
+	"paletica/internal/stats"
 	"paletica/internal/web"
 )
 
@@ -33,7 +34,7 @@ func env(name, fallback string) string {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: paletica serve|validate|publish|version [flags]")
+		return fmt.Errorf("usage: paletica serve|validate|publish|version|migrate|stats-check [flags]")
 	}
 	if args[0] == "version" {
 		fmt.Println(version)
@@ -41,6 +42,34 @@ func run(args []string) error {
 	}
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	switch args[0] {
+	case "migrate", "stats-check":
+		if err := flags.Parse(args[1:]); err != nil {
+			return err
+		}
+		if flags.NArg() != 0 {
+			return fmt.Errorf("unexpected positional arguments")
+		}
+		url := os.Getenv("PALETICA_DATABASE_URL")
+		if url == "" {
+			return fmt.Errorf("PALETICA_DATABASE_URL is required")
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		database, err := stats.Open(ctx, url)
+		if err != nil {
+			return err
+		}
+		defer database.Close()
+		if args[0] == "migrate" {
+			if err = database.Migrate(ctx); err != nil {
+				return err
+			}
+		}
+		if err = database.Check(ctx); err != nil {
+			return err
+		}
+		fmt.Println("Statistics database is ready")
+		return nil
 	case "validate":
 		source := flags.String("source", "resources", "Bundle directory with levels.json and images/")
 		previous := flags.String("previous", "", "Optional previously published content directory")
@@ -94,7 +123,18 @@ func run(args []string) error {
 			return fmt.Errorf("load published catalog (run publish first): %w", err)
 		}
 		logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
-		handler, err := web.New(store, logger, version)
+		var options []web.Option
+		statisticsMode := "mock"
+		if url := os.Getenv("PALETICA_DATABASE_URL"); url != "" {
+			database, err := stats.Open(context.Background(), url)
+			if err != nil {
+				return err
+			}
+			defer database.Close()
+			options = append(options, web.WithStatistics(database))
+			statisticsMode = "postgres"
+		}
+		handler, err := web.New(store, logger, version, options...)
 		if err != nil {
 			return err
 		}
@@ -107,7 +147,7 @@ func run(args []string) error {
 		defer stop()
 		done := make(chan error, 1)
 		go func() { done <- server.Serve(listener) }()
-		logger.Info("paletica started", "listen", listener.Addr().String(), "resources", *resources, "version", version)
+		logger.Info("paletica started", "listen", listener.Addr().String(), "resources", *resources, "version", version, "statistics", statisticsMode)
 		select {
 		case err := <-done:
 			if errors.Is(err, http.ErrServerClosed) {
@@ -124,6 +164,6 @@ func run(args []string) error {
 			return nil
 		}
 	default:
-		return fmt.Errorf("unknown command %q: use serve, validate, publish or version", args[0])
+		return fmt.Errorf("unknown command %q: use serve, validate, publish, version, migrate or stats-check", args[0])
 	}
 }

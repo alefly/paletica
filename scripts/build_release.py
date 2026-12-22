@@ -28,8 +28,8 @@ def main():
     dist = root / 'dist'
     dist.mkdir(exist_ok=True)
     archive = dist / ('paletica-linux-' + args.arch + '.tar.gz')
-    include = ['README.md', 'AGENTS.md', 'go.mod', '.gitignore', '.gitattributes',
-               'cmd', 'internal', 'resources', 'examples', 'deploy', 'docs', 'scripts', 'authoring']
+    include = ['README.md', 'AGENTS.md', 'go.mod', 'go.sum', '.gitignore', '.gitattributes',
+               'cmd', 'internal', 'resources', 'examples', 'deploy', 'docs', 'scripts', 'authoring', 'reports']
 
     def mode(info):
         info.uid = info.gid = 0

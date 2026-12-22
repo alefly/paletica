@@ -32,10 +32,12 @@ CONTENT_DIR="$(sed -n 's/^PALETICA_RESOURCES=//p' paletica.env | tail -n 1)"
 LISTEN_ADDR="${LISTEN_ADDR:-127.0.0.1:8092}"
 CONTENT_DIR="${CONTENT_DIR:-data/content}"
 if [[ "$CONTENT_DIR" != /* ]]; then CONTENT_DIR="$PROJECT_DIR/$CONTENT_DIR"; fi
+DB_URL="$(sed -n 's/^PALETICA_DATABASE_URL=//p' paletica.env | tail -n 1 | tr -d '\r')"
 VERSION="$(git rev-parse --short=12 HEAD 2>/dev/null || printf development)"
 "$GO_BIN" test ./...
 "$GO_BIN" vet ./...
 CGO_ENABLED=0 "$GO_BIN" build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o bin/paletica.new ./cmd/paletica
+if [[ -n "$DB_URL" ]]; then PALETICA_DATABASE_URL="$DB_URL" ./bin/paletica.new migrate; fi
 ./bin/paletica.new validate --source resources
 if [[ ! -e "$CONTENT_DIR/current" ]]; then
   ./bin/paletica.new publish --source resources --resources "$CONTENT_DIR"

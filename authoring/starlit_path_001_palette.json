@@ -1,0 +1,77 @@
+[
+  {
+    "target": "#285298",
+    "pigments": [
+      "white",
+      "ultramarine",
+      "black"
+    ],
+    "recipe": [
+      1,
+      8,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1424
+  },
+  {
+    "target": "#6C78C1",
+    "pigments": [
+      "white",
+      "magenta",
+      "phthalo_blue"
+    ],
+    "recipe": [
+      5,
+      1,
+      2
+    ],
+    "source": "colors_1722.csv",
+    "row": 1328
+  },
+  {
+    "target": "#AD92BA",
+    "pigments": [
+      "white",
+      "violet",
+      "black"
+    ],
+    "recipe": [
+      7,
+      2,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 145
+  },
+  {
+    "target": "#C88AB6",
+    "pigments": [
+      "white",
+      "magenta",
+      "black"
+    ],
+    "recipe": [
+      8,
+      1,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 157
+  },
+  {
+    "target": "#D5BD93",
+    "pigments": [
+      "white",
+      "lemon",
+      "violet"
+    ],
+    "recipe": [
+      7,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 612
+  }
+]

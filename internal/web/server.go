@@ -22,10 +22,12 @@ import (
 var assets embed.FS
 
 type Server struct {
-	store   *catalog.Store
-	log     *slog.Logger
-	version string
-	pages   map[string]asset
+	store        *catalog.Store
+	log          *slog.Logger
+	version      string
+	pages        map[string]asset
+	statistics   StatisticsStore
+	statsLimiter *ipLimiter
 }
 type asset struct {
 	body        []byte
@@ -48,7 +50,7 @@ type apiError struct {
 	} `json:"error"`
 }
 
-func New(store *catalog.Store, logger *slog.Logger, version string) (http.Handler, error) {
+func New(store *catalog.Store, logger *slog.Logger, version string, options ...Option) (http.Handler, error) {
 	s := &Server{store: store, log: logger, version: version, pages: map[string]asset{}}
 	routes := map[string]string{"/": "legal/paletica-overview.html", "/support": "legal/paletica-support.html", "/privacy-policy": "legal/paletica-privacy-policy.html", "/legal/paletica.css": "legal/paletica.css", "/legal/paletica.js": "legal/paletica.js", "/app-ads.txt": "app-ads.txt"}
 	for route, name := range routes {
@@ -68,6 +70,9 @@ func New(store *catalog.Store, logger *slog.Logger, version string) (http.Handle
 		}
 		s.pages[route] = asset{b, ct}
 	}
+	for _, option := range options {
+		option(s)
+	}
 	return s, nil
 }
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -79,7 +84,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}()
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
-	statsMethod := statsStubMethod(r.URL.Path)
+	statsMethod := statisticsMethod(r.URL.Path)
 	if strings.HasPrefix(r.URL.Path, "/v1/") {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
 		methods := "GET, HEAD, OPTIONS"
@@ -101,8 +106,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			failure(w, r, http.StatusMethodNotAllowed, "method_not_allowed", "Unsupported method for this statistics endpoint")
 			return
 		}
-		// Temporary acknowledgement only. Do not read, log or persist the payload.
-		w.WriteHeader(http.StatusNoContent)
+		s.handleStatistics(w, r)
 		return
 	}
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {

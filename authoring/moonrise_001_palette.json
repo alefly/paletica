@@ -1,0 +1,110 @@
+[
+  {
+    "id": "sky",
+    "reference": "#7291BD",
+    "deltaE00": 3.2471,
+    "target": "#7C9BC5",
+    "pigments": [
+      "white",
+      "violet",
+      "phthalo_green"
+    ],
+    "recipe": [
+      12,
+      4,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1281
+  },
+  {
+    "id": "moon_lavender",
+    "reference": "#B09AC0",
+    "deltaE00": 2.3865,
+    "target": "#B698C4",
+    "pigments": [
+      "white",
+      "violet",
+      "black"
+    ],
+    "recipe": [
+      11,
+      3,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1448
+  },
+  {
+    "id": "moon_shadow",
+    "reference": "#9A98BF",
+    "deltaE00": 2.6292,
+    "target": "#9A92BE",
+    "pigments": [
+      "white",
+      "magenta",
+      "phthalo_green"
+    ],
+    "recipe": [
+      14,
+      2,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 147
+  },
+  {
+    "id": "rose_cloud",
+    "reference": "#E6BCCA",
+    "deltaE00": 7.1138,
+    "target": "#EBA9B1",
+    "pigments": [
+      "white",
+      "red",
+      "violet"
+    ],
+    "recipe": [
+      16,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 7
+  },
+  {
+    "id": "crescent_peach",
+    "reference": "#FCD5CE",
+    "deltaE00": 10.6403,
+    "target": "#E4C8AF",
+    "pigments": [
+      "white",
+      "orange",
+      "violet"
+    ],
+    "recipe": [
+      17,
+      1,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 40
+  },
+  {
+    "id": "crescent_light",
+    "reference": "#FFF3E2",
+    "deltaE00": 10.7243,
+    "target": "#DFCCA8",
+    "pigments": [
+      "white",
+      "lemon",
+      "violet"
+    ],
+    "recipe": [
+      14,
+      1,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 62
+  }
+]

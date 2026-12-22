@@ -30,7 +30,10 @@ def main():
             if (result.returncode == 0) != success:
                 raise AssertionError(result.stdout + result.stderr)
 
-        publish(root / 'resources')
+        empty_source = Path(temp) / 'empty-source'
+        empty_source.mkdir()
+        (empty_source / 'levels.json').write_text('{"schema":1,"levels":[]}\n', encoding='utf-8')
+        publish(empty_source)
         creationflags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
         process = subprocess.Popen([str(binary), 'serve', '--listen', '127.0.0.1:0',
                                     '--resources', str(content)], stdout=subprocess.PIPE,
@@ -40,8 +43,8 @@ def main():
             record = json.loads(startup)
             base = 'http://' + record['listen']
 
-            def get(path, status=200, method='GET', headers=None):
-                request = urllib.request.Request(base + path, method=method, headers=headers or {})
+            def get(path, status=200, method='GET', headers=None, data=None):
+                request = urllib.request.Request(base + path, method=method, headers=headers or {}, data=data)
                 try:
                     response = urllib.request.urlopen(request, timeout=5)
                 except urllib.error.HTTPError as error:
@@ -51,6 +54,10 @@ def main():
                     assert response.status == status, (path, response.status, body)
                     return body, response.headers
 
+            body, _ = get('/v1/events', status=204, method='POST', headers={'Content-Type':'application/json'}, data=b'{"schema":1,"events":[{"type":"app_open"}]}')
+            assert body == b''
+            body, _ = get('/v1/players/0b8f6c1e-5d0a-4f0e-9a53-3c1d5a7e2f10', status=204, method='DELETE')
+            assert body == b''
             for path in ['/', '/support', '/privacy-policy', '/legal/paletica.css', '/legal/paletica.js']:
                 body, headers = get(path)
                 assert body and headers['Content-Length'] == str(len(body))
@@ -92,7 +99,7 @@ def main():
             get('/v1/levels?schema=2', status=400)
             get('/v1/images/missing.json', status=404)
             assert get(level['image']['url'])[0] == image
-            print('PASS: real process, website, app-ads, exact hashes/bytes, pagination, live publication and immutable levels')
+            print('PASS: real process, website, app-ads, exact hashes/bytes, pagination, live publication, immutable levels and stats 204 mocks')
         finally:
             process.terminate()
             try:

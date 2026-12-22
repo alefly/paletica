@@ -79,15 +79,31 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}()
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+	statsMethod := statsStubMethod(r.URL.Path)
 	if strings.HasPrefix(r.URL.Path, "/v1/") {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
-		w.Header().Set("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "If-None-Match, Range")
+		methods := "GET, HEAD, OPTIONS"
+		if statsMethod != "" {
+			methods = statsMethod + ", OPTIONS"
+		}
+		w.Header().Set("Access-Control-Allow-Methods", methods)
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, If-None-Match, Range")
 		w.Header().Set("Access-Control-Expose-Headers", "ETag, Content-Length, Content-Range")
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
+	}
+	if statsMethod != "" {
+		w.Header().Set("Cache-Control", "no-store")
+		if r.Method != statsMethod {
+			w.Header().Set("Allow", statsMethod+", OPTIONS")
+			failure(w, r, http.StatusMethodNotAllowed, "method_not_allowed", "Unsupported method for this statistics endpoint")
+			return
+		}
+		// Temporary acknowledgement only. Do not read, log or persist the payload.
+		w.WriteHeader(http.StatusNoContent)
+		return
 	}
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
 		w.Header().Set("Allow", "GET, HEAD")

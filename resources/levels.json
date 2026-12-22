@@ -1,1 +1,116 @@
-{"schema":1,"levels":[]}
+{
+  "schema": 1,
+  "levels": [
+    {
+      "id": "moonrise_001",
+      "number": 1,
+      "image": {
+        "url": "images/moonrise_001.json"
+      },
+      "colors": [
+        {
+          "id": "sky",
+          "target": "#7C9BC5",
+          "pigments": [
+            "white",
+            "violet",
+            "phthalo_green"
+          ],
+          "recipe": [
+            12,
+            4,
+            1
+          ],
+          "regions": [
+            "sky"
+          ]
+        },
+        {
+          "id": "moon_lavender",
+          "target": "#B698C4",
+          "pigments": [
+            "white",
+            "violet",
+            "black"
+          ],
+          "recipe": [
+            11,
+            3,
+            1
+          ],
+          "regions": [
+            "moon_lavender"
+          ]
+        },
+        {
+          "id": "moon_shadow",
+          "target": "#9A92BE",
+          "pigments": [
+            "white",
+            "magenta",
+            "phthalo_green"
+          ],
+          "recipe": [
+            14,
+            2,
+            1
+          ],
+          "regions": [
+            "moon_shadow"
+          ]
+        },
+        {
+          "id": "rose_cloud",
+          "target": "#EBA9B1",
+          "pigments": [
+            "white",
+            "red",
+            "violet"
+          ],
+          "recipe": [
+            16,
+            1,
+            1
+          ],
+          "regions": [
+            "rose_cloud"
+          ]
+        },
+        {
+          "id": "crescent_peach",
+          "target": "#E4C8AF",
+          "pigments": [
+            "white",
+            "orange",
+            "violet"
+          ],
+          "recipe": [
+            17,
+            1,
+            1
+          ],
+          "regions": [
+            "crescent_peach"
+          ]
+        },
+        {
+          "id": "crescent_light",
+          "target": "#DFCCA8",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            14,
+            1,
+            1
+          ],
+          "regions": [
+            "crescent_light"
+          ]
+        }
+      ]
+    }
+  ]
+}

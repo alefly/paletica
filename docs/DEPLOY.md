@@ -143,3 +143,14 @@ curl -fsS http://127.0.0.1:8092/healthz
 ```
 
 Архивная сборка scripts/build_release.py остаётся необязательным способом упаковки. Основной процесс развёртывания — git clone/pull и bash deploy/install.sh на сервере.
+
+## Проверка заглушек статистики
+
+```sh
+curl -i -X POST https://paletica.novellea.ru/v1/events \
+  -H 'Content-Type: application/json' \
+  --data '{"schema":1,"events":[{"type":"app_open"}]}'
+curl -i -X DELETE https://paletica.novellea.ru/v1/players/0b8f6c1e-5d0a-4f0e-9a53-3c1d5a7e2f10
+```
+
+Оба ответа — 204 без тела. События пока отбрасываются; накопления и отчётов нет. Для добавления этих методов в уже работающий процесс выполните git pull и bash deploy/install.sh.

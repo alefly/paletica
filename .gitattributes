@@ -5,3 +5,4 @@
 *.env text eol=lf
 *.json -text
 internal/web/assets/app-ads.txt -text
+*.csv -text

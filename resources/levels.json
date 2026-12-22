@@ -2,10 +2,10 @@
   "schema": 1,
   "levels": [
     {
-      "id": "starlit_path_001",
+      "id": "starlit_path_002",
       "number": 1,
       "image": {
-        "url": "images/starlit_path_001.json"
+        "url": "images/starlit_path_002.json"
       },
       "colors": [
         {
@@ -39,7 +39,11 @@
             2
           ],
           "regions": [
-            "blue"
+            "blue_cloud_1",
+            "galaxy_upper",
+            "galaxy_bend",
+            "galaxy_lower",
+            "blue_cloud_3"
           ]
         },
         {
@@ -56,7 +60,11 @@
             1
           ],
           "regions": [
-            "violet"
+            "violet_cloud_1",
+            "violet_cloud_2",
+            "violet_cloud_3",
+            "galaxy_shadow_bend",
+            "galaxy_shadow_lower"
           ]
         },
         {
@@ -73,7 +81,11 @@
             1
           ],
           "regions": [
-            "rose"
+            "rose_cloud_1",
+            "rose_cloud_2",
+            "rose_cloud_3",
+            "rose_cloud_4",
+            "rose_cloud_5"
           ]
         },
         {
@@ -90,10 +102,302 @@
             1
           ],
           "regions": [
-            "gold"
+            "moon_top",
+            "moon_middle",
+            "moon_bottom",
+            "stardust",
+            "star_1_vertical",
+            "star_1_horizontal",
+            "star_2_vertical",
+            "star_2_horizontal",
+            "star_3_vertical",
+            "star_3_horizontal",
+            "star_4_vertical",
+            "star_4_horizontal",
+            "star_5_vertical",
+            "star_5_horizontal",
+            "star_6_vertical",
+            "star_6_horizontal",
+            "star_7_vertical",
+            "star_7_horizontal",
+            "star_8_vertical",
+            "star_8_horizontal"
           ]
         }
       ]
+    },
+    {
+      "colors": [
+        {
+          "id": "linen_light",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            14,
+            1,
+            1
+          ],
+          "regions": [
+            "linen_light_flow_01",
+            "linen_light_flow_02",
+            "linen_light_flow_03",
+            "linen_light_flow_04",
+            "linen_light_flow_05"
+          ],
+          "target": "#DFCCA8"
+        },
+        {
+          "id": "linen_pale",
+          "pigments": [
+            "white",
+            "violet",
+            "phthalo_green"
+          ],
+          "recipe": [
+            16,
+            2,
+            1
+          ],
+          "regions": [
+            "linen_pale_flow_01",
+            "linen_pale_flow_02",
+            "linen_pale_flow_03",
+            "linen_pale_flow_04",
+            "linen_pale_flow_05"
+          ],
+          "target": "#87B8CE"
+        },
+        {
+          "id": "linen_mid",
+          "pigments": [
+            "white",
+            "violet",
+            "phthalo_green"
+          ],
+          "recipe": [
+            8,
+            2,
+            1
+          ],
+          "regions": [
+            "linen_mid_flow_01",
+            "linen_mid_flow_02",
+            "linen_mid_flow_03",
+            "linen_mid_flow_04",
+            "linen_mid_flow_05"
+          ],
+          "target": "#70A3BE"
+        },
+        {
+          "id": "linen_shadow",
+          "pigments": [
+            "white",
+            "ultramarine",
+            "black"
+          ],
+          "recipe": [
+            5,
+            7,
+            1
+          ],
+          "regions": [
+            "linen_shadow_flow_01",
+            "linen_shadow_flow_02",
+            "linen_shadow_flow_03",
+            "linen_shadow_flow_04",
+            "linen_shadow_flow_05"
+          ],
+          "target": "#4979B8"
+        },
+        {
+          "id": "leaf_shadow",
+          "pigments": [
+            "orange",
+            "ultramarine",
+            "phthalo_green"
+          ],
+          "recipe": [
+            2,
+            1,
+            2
+          ],
+          "regions": [
+            "leaf_shadow_flow_01",
+            "leaf_shadow_flow_02",
+            "leaf_shadow_flow_03",
+            "leaf_shadow_flow_04"
+          ],
+          "target": "#277643"
+        },
+        {
+          "id": "leaf_light",
+          "pigments": [
+            "lemon",
+            "magenta",
+            "phthalo_blue"
+          ],
+          "recipe": [
+            13,
+            1,
+            3
+          ],
+          "regions": [
+            "leaf_light_flow_01",
+            "leaf_light_flow_02",
+            "leaf_light_flow_03",
+            "leaf_light_flow_04"
+          ],
+          "target": "#6F9348"
+        },
+        {
+          "id": "lemon_shadow",
+          "pigments": [
+            "orange",
+            "violet"
+          ],
+          "recipe": [
+            8,
+            1
+          ],
+          "regions": [
+            "lemon_shadow_flow_04",
+            "lemon_shadow_flow_05",
+            "lemon_shadow_flow_06",
+            "lemon_shadow_flow_07",
+            "lemon_shadow_flow_08",
+            "lemon_shadow_flow_11",
+            "lemon_shadow_flow_12",
+            "lemon_shadow_flow_13",
+            "lemon_shadow_flow_14",
+            "lemon_shadow_flow_15",
+            "lemon_shadow_flow_16",
+            "lemon_shadow_flow_17",
+            "lemon_shadow_flow_21",
+            "lemon_shadow_flow_22",
+            "lemon_shadow_flow_23",
+            "lemon_shadow_flow_24",
+            "lemon_shadow_flow_25",
+            "lemon_shadow_flow_26",
+            "lemon_shadow_flow_27",
+            "lemon_shadow_flow_28"
+          ],
+          "target": "#CB7124"
+        },
+        {
+          "id": "lemon_warm",
+          "pigments": [
+            "lemon",
+            "red",
+            "violet"
+          ],
+          "recipe": [
+            17,
+            1,
+            1
+          ],
+          "regions": [
+            "lemon_warm_flow_01",
+            "lemon_warm_flow_02",
+            "lemon_warm_flow_03",
+            "lemon_warm_flow_04",
+            "lemon_warm_flow_05",
+            "lemon_warm_flow_06",
+            "lemon_warm_flow_07",
+            "lemon_warm_flow_08",
+            "lemon_warm_flow_11",
+            "lemon_warm_flow_12",
+            "lemon_warm_flow_13",
+            "lemon_warm_flow_14",
+            "lemon_warm_flow_15",
+            "lemon_warm_flow_16",
+            "lemon_warm_flow_17",
+            "lemon_warm_flow_18",
+            "lemon_warm_flow_21",
+            "lemon_warm_flow_22",
+            "lemon_warm_flow_23",
+            "lemon_warm_flow_24",
+            "lemon_warm_flow_25",
+            "lemon_warm_flow_26",
+            "lemon_warm_flow_27",
+            "lemon_warm_flow_28"
+          ],
+          "target": "#E9A634"
+        },
+        {
+          "id": "lemon_yellow",
+          "pigments": [
+            "lemon",
+            "orange",
+            "violet"
+          ],
+          "recipe": [
+            13,
+            2,
+            1
+          ],
+          "regions": [
+            "lemon_yellow_flow_01",
+            "lemon_yellow_flow_02",
+            "lemon_yellow_flow_03",
+            "lemon_yellow_flow_06",
+            "lemon_yellow_flow_08",
+            "lemon_yellow_flow_11",
+            "lemon_yellow_flow_12",
+            "lemon_yellow_flow_13",
+            "lemon_yellow_flow_14",
+            "lemon_yellow_flow_15",
+            "lemon_yellow_flow_16",
+            "lemon_yellow_flow_17",
+            "lemon_yellow_flow_18",
+            "lemon_yellow_flow_21",
+            "lemon_yellow_flow_22",
+            "lemon_yellow_flow_23",
+            "lemon_yellow_flow_28"
+          ],
+          "target": "#E1B532"
+        },
+        {
+          "id": "lemon_light",
+          "pigments": [
+            "white",
+            "lemon",
+            "orange"
+          ],
+          "recipe": [
+            15,
+            1,
+            1
+          ],
+          "regions": [
+            "lemon_light_flow_01",
+            "lemon_light_flow_02",
+            "lemon_light_flow_05",
+            "lemon_light_flow_06",
+            "lemon_light_flow_07",
+            "lemon_light_flow_08",
+            "lemon_light_flow_11",
+            "lemon_light_flow_12",
+            "lemon_light_flow_13",
+            "lemon_light_flow_14",
+            "lemon_light_flow_15",
+            "lemon_light_flow_16",
+            "lemon_light_flow_17",
+            "lemon_light_flow_18",
+            "lemon_light_flow_21",
+            "lemon_light_flow_22",
+            "lemon_light_flow_23"
+          ],
+          "target": "#F9E28F"
+        }
+      ],
+      "id": "lemon_linen_002_v2",
+      "image": {
+        "url": "images/lemon_linen_002_v2.json"
+      },
+      "number": 2
     }
   ]
 }

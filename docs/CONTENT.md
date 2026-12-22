@@ -2,7 +2,7 @@
 
 ## Исходная папка
 
-Пример формата: `examples/demo`. Каталог `resources/levels.json` содержит новый первый тестовый уровень `starlit_path_001`, номер 1. Серп слева, звёзды, облака, пять оттенков; в каждом рецепте две краски с допустимыми белилами третьей и сумма до 10 порций. См. FIRST_LEVEL.md и PIGMENTS.md. Прогресс игрока и генератор уровней здесь не хранятся.
+Пример формата: `examples/demo`. Каталог `resources/levels.json` содержит первый тестовый уровень `starlit_path_002`, номер 1, и `lemon_linen_002_v2`, номер 2. Серп слева, звёзды, облака, пять оттенков; в каждом рецепте две краски с допустимыми белилами третьей и сумма до 10 порций. См. FIRST_LEVEL.md и PIGMENTS.md. Прогресс игрока и генератор уровней здесь не хранятся.
 
 1. Скопируйте исходную папку каталога в отдельную папку подготовки.
 2. Оставьте уже опубликованные уровни и рисунки без изменений.
@@ -73,3 +73,22 @@ rmdir data/content/.publish-lock
 ## Сложность
 
 При создании каждой картинки обязательно соблюдать docs/DIFFICULTY.md. Проверка: python scripts/check_difficulty.py. Сверка рецептов: python scripts/palette_recipes.py. Первый moonrise_001 сохранён в authoring/legacy. Владелец разрешил сброс только тестового каталога: после обновления бинарника остановите updater и выполните bash deploy/reset-test-catalog.sh --confirm-test-reset. Скрипт предварительно публикует новый каталог, сохраняет старый каталог в data/content.before-starlit-*, переключает его при остановленной службе и возвращает прежний каталог при ошибке запуска. Обычные публикации по-прежнему не изменяют опубликованные уровни.
+
+## Разовая замена первого тестового уровня
+
+Владелец разрешил сброс прогресса только для тестового сервера. При переходе с starlit_path_001 на starlit_path_002 и добавлении второй картины выполните под существующим пользователем, после push в main:
+
+```sh
+cd "$HOME/paletica"
+systemctl stop paletica-update.timer
+systemctl stop paletica-update.service
+git pull --ff-only
+./bin/paletica validate --source resources
+bash deploy/reset-test-catalog.sh --confirm-test-reset
+systemctl start paletica-update.timer
+systemctl start paletica-update.service
+curl -fsS http://127.0.0.1:8092/healthz
+curl -fsS 'https://paletica.novellea.ru/v1/levels?schema=1&limit=10'
+```
+
+Команды выполняются по порядку: если reset завершился ошибкой, сначала разберите ошибку и не переходите к следующей команде. Скрипт сохраняет прежний каталог в data/content.before-starlit-*; при ошибке запуска восстанавливает его. База статистики, пароль и paletica.env не меняются. Этот переход не требует пересборки бинарника: серверный код не менялся. После успеха API должен возвращать starlit_path_002 и lemon_linen_002_v2. Обычный публикатор не получает права переписывать опубликованные уровни.

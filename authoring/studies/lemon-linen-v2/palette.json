@@ -1,0 +1,180 @@
+[
+  {
+    "id": "linen_light",
+    "reference": "#E4D4AE",
+    "material": "linen",
+    "target": "#DFCCA8",
+    "pigments": [
+      "white",
+      "lemon",
+      "violet"
+    ],
+    "recipe": [
+      14,
+      1,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 62
+  },
+  {
+    "id": "linen_pale",
+    "reference": "#A6BCC4",
+    "material": "linen",
+    "target": "#87B8CE",
+    "pigments": [
+      "white",
+      "violet",
+      "phthalo_green"
+    ],
+    "recipe": [
+      16,
+      2,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 123
+  },
+  {
+    "id": "linen_mid",
+    "reference": "#819DAE",
+    "material": "linen",
+    "target": "#70A3BE",
+    "pigments": [
+      "white",
+      "violet",
+      "phthalo_green"
+    ],
+    "recipe": [
+      8,
+      2,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 127
+  },
+  {
+    "id": "linen_shadow",
+    "reference": "#51758D",
+    "material": "linen",
+    "target": "#4979B8",
+    "pigments": [
+      "white",
+      "ultramarine",
+      "black"
+    ],
+    "recipe": [
+      5,
+      7,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1349
+  },
+  {
+    "id": "leaf_shadow",
+    "reference": "#3D5626",
+    "material": "leaf",
+    "target": "#277643",
+    "pigments": [
+      "orange",
+      "ultramarine",
+      "phthalo_green"
+    ],
+    "recipe": [
+      2,
+      1,
+      2
+    ],
+    "source": "colors_1722.csv",
+    "row": 1068
+  },
+  {
+    "id": "leaf_light",
+    "reference": "#84923E",
+    "material": "leaf",
+    "target": "#6F9348",
+    "pigments": [
+      "lemon",
+      "magenta",
+      "phthalo_blue"
+    ],
+    "recipe": [
+      13,
+      1,
+      3
+    ],
+    "source": "colors_1722.csv",
+    "row": 999
+  },
+  {
+    "id": "lemon_shadow",
+    "reference": "#BC7916",
+    "material": "fruit",
+    "target": "#CB7124",
+    "pigments": [
+      "orange",
+      "violet"
+    ],
+    "recipe": [
+      8,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 56
+  },
+  {
+    "id": "lemon_warm",
+    "reference": "#EDA536",
+    "material": "fruit",
+    "target": "#E9A634",
+    "pigments": [
+      "lemon",
+      "red",
+      "violet"
+    ],
+    "recipe": [
+      17,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 640
+  },
+  {
+    "id": "lemon_yellow",
+    "reference": "#F5C34A",
+    "material": "fruit",
+    "target": "#E1B532",
+    "pigments": [
+      "lemon",
+      "orange",
+      "violet"
+    ],
+    "recipe": [
+      13,
+      2,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 619
+  },
+  {
+    "id": "lemon_light",
+    "reference": "#FFE5A1",
+    "material": "fruit",
+    "target": "#F9E28F",
+    "pigments": [
+      "white",
+      "lemon",
+      "orange"
+    ],
+    "recipe": [
+      15,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 575
+  }
+]

@@ -2,6 +2,7 @@
 """Check the authoring policy in docs/DIFFICULTY.md; one level is a picture."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 def limits(number):
@@ -18,6 +19,13 @@ def main():
     args = parser.parse_args()
     levels = json.loads(args.levels.read_text(encoding='utf-8'))['levels']
     for level in levels:
+        image_path = args.levels.parent / level['image']['url']
+        image = json.loads(image_path.read_text(encoding='utf-8'))
+        for region in image['regions']:
+            for field in ('strokeAngle', 'strokeWidth'):
+                value = region.get(field)
+                assert type(value) in (int, float) and math.isfinite(value), f"{level['id']}/{region['id']}: missing or invalid {field}"
+            assert region['strokeWidth'] > 0, f"{level['id']}/{region['id']}: brush width"
         count, minimum, maximum, portions = limits(level['number'])
         assert 2 <= len(level['colors']) <= count, f"{level['id']}: too many shades"
         for color in level['colors']:

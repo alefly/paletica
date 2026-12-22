@@ -154,3 +154,17 @@ curl -i -X DELETE https://paletica.novellea.ru/v1/players/0b8f6c1e-5d0a-4f0e-9a5
 ```
 
 Оба ответа — 204 без тела. События пока отбрасываются; накопления и отчётов нет. Для добавления этих методов в уже работающий процесс выполните git pull и bash deploy/install.sh.
+
+## Исправление ошибки bad unit file setting
+
+В раннем шаблоне WorkingDirectory и EnvironmentFile ошибочно заключались в кавычки как аргументы команды. Для этих директив кавычки могли стать частью пути. Исправленный установщик генерирует скалярные пути без внешних кавычек и перед установкой проверяет unit через systemd-analyze verify.
+
+```sh
+cd "$HOME/paletica"
+git pull --ff-only
+bash deploy/install.sh
+systemctl status paletica --no-pager
+curl -fsS http://127.0.0.1:8092/healthz
+```
+
+Запускайте install.sh тем же пользователем. Повторная установка сохраняет опубликованные уровни и локальные настройки; заново создавать каталог не требуется. Для диагностики: `systemd-analyze verify /etc/systemd/system/paletica.service`.

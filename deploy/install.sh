@@ -7,7 +7,7 @@ cd "$PROJECT_DIR"
 if command -v go >/dev/null 2>&1; then GO_BIN="$(command -v go)";
 elif [[ -x /usr/local/go/bin/go ]]; then GO_BIN=/usr/local/go/bin/go;
 else echo 'Go 1.25+ is required on the server.' >&2; exit 1; fi
-for command in git id install systemctl curl sed tail flock; do
+for command in git id install systemctl systemd-analyze curl sed tail flock; do
   command -v "$command" >/dev/null || { echo "Missing command: $command" >&2; exit 1; }
 done
 SUDO=()
@@ -15,7 +15,7 @@ if [[ ${EUID} -ne 0 ]]; then command -v sudo >/dev/null; SUDO=(sudo); fi
 mkdir -p bin
 exec 9>bin/.deploy.lock
 flock -n 9 || { echo 'Another deployment is running.' >&2; exit 1; }
-UNIT_FILE="$(mktemp "$PROJECT_DIR/bin/.paletica-service.XXXXXX")"
+UNIT_FILE="$(mktemp --suffix=.service "$PROJECT_DIR/bin/paletica-XXXXXX")"
 trap 'rm -f -- "$UNIT_FILE"' EXIT
 # No account is created: id -u/id -g refer to the current deployment account.
 bash deploy/render-service.sh > "$UNIT_FILE"
@@ -46,6 +46,8 @@ else
 fi
 if [[ -f bin/paletica ]] && ! cmp -s bin/paletica bin/paletica.new; then cp -p bin/paletica bin/paletica.previous; fi
 mv -f bin/paletica.new bin/paletica
+# Check the actual generated unit and executable before replacing the live unit.
+systemd-analyze verify "$UNIT_FILE"
 "${SUDO[@]}" install -m 0644 "$UNIT_FILE" /etc/systemd/system/paletica.service
 "${SUDO[@]}" install -d -m 0755 /etc/nginx/snippets
 "${SUDO[@]}" install -m 0644 deploy/paletica-proxy.conf /etc/nginx/snippets/paletica-proxy.conf

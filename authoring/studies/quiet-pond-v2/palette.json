@@ -1,0 +1,176 @@
+[
+  {
+    "id": "water_light",
+    "reference": "#89C8D0",
+    "material": "water",
+    "target": "#89C8D0",
+    "pigments": [
+      "white",
+      "violet",
+      "phthalo_green"
+    ],
+    "recipe": [
+      17,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1076
+  },
+  {
+    "id": "water_main",
+    "reference": "#6BB1BC",
+    "material": "water",
+    "target": "#6BB1BC",
+    "pigments": [
+      "white",
+      "violet",
+      "phthalo_green"
+    ],
+    "recipe": [
+      7,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1128
+  },
+  {
+    "id": "water_mid",
+    "reference": "#0F9DB5",
+    "material": "water",
+    "target": "#0F9DB5",
+    "pigments": [
+      "cerulean",
+      "phthalo_green"
+    ],
+    "recipe": [
+      13,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 114
+  },
+  {
+    "id": "water_deep",
+    "reference": "#005288",
+    "material": "water",
+    "target": "#005288",
+    "pigments": [
+      "ultramarine",
+      "phthalo_green"
+    ],
+    "recipe": [
+      6,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 143
+  },
+  {
+    "id": "feather_light",
+    "reference": "#F9E28F",
+    "material": "feather",
+    "target": "#F9E28F",
+    "pigments": [
+      "white",
+      "lemon",
+      "orange"
+    ],
+    "recipe": [
+      15,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 575
+  },
+  {
+    "id": "feather_cream",
+    "reference": "#DFCCA8",
+    "material": "feather",
+    "target": "#DFCCA8",
+    "pigments": [
+      "white",
+      "lemon",
+      "violet"
+    ],
+    "recipe": [
+      14,
+      1,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 62
+  },
+  {
+    "id": "feather_warm",
+    "reference": "#D0B489",
+    "material": "feather",
+    "target": "#D0B489",
+    "pigments": [
+      "white",
+      "lemon",
+      "violet"
+    ],
+    "recipe": [
+      5,
+      1,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 67
+  },
+  {
+    "id": "feather_cool",
+    "reference": "#87B8CE",
+    "material": "feather",
+    "target": "#87B8CE",
+    "pigments": [
+      "white",
+      "violet",
+      "phthalo_green"
+    ],
+    "recipe": [
+      16,
+      2,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 123
+  },
+  {
+    "id": "beak_light",
+    "reference": "#E9A634",
+    "material": "beak",
+    "target": "#E9A634",
+    "pigments": [
+      "lemon",
+      "red",
+      "violet"
+    ],
+    "recipe": [
+      17,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 640
+  },
+  {
+    "id": "beak_shadow",
+    "reference": "#CB7124",
+    "material": "beak",
+    "target": "#CB7124",
+    "pigments": [
+      "orange",
+      "violet"
+    ],
+    "recipe": [
+      8,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 56
+  }
+]

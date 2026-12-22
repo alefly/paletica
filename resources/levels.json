@@ -2,10 +2,10 @@
   "schema": 1,
   "levels": [
     {
-      "id": "starlit_path_001",
+      "id": "starlit_path_002",
       "number": 1,
       "image": {
-        "url": "images/starlit_path_001.json"
+        "url": "images/starlit_path_002.json"
       },
       "colors": [
         {
@@ -39,7 +39,11 @@
             2
           ],
           "regions": [
-            "blue"
+            "blue_cloud_1",
+            "galaxy_upper",
+            "galaxy_bend",
+            "galaxy_lower",
+            "blue_cloud_3"
           ]
         },
         {
@@ -56,7 +60,11 @@
             1
           ],
           "regions": [
-            "violet"
+            "violet_cloud_1",
+            "violet_cloud_2",
+            "violet_cloud_3",
+            "galaxy_shadow_bend",
+            "galaxy_shadow_lower"
           ]
         },
         {
@@ -73,7 +81,11 @@
             1
           ],
           "regions": [
-            "rose"
+            "rose_cloud_1",
+            "rose_cloud_2",
+            "rose_cloud_3",
+            "rose_cloud_4",
+            "rose_cloud_5"
           ]
         },
         {
@@ -90,7 +102,1508 @@
             1
           ],
           "regions": [
-            "gold"
+            "moon_top",
+            "moon_middle",
+            "moon_bottom",
+            "stardust",
+            "star_1_vertical",
+            "star_1_horizontal",
+            "star_2_vertical",
+            "star_2_horizontal",
+            "star_3_vertical",
+            "star_3_horizontal",
+            "star_4_vertical",
+            "star_4_horizontal",
+            "star_5_vertical",
+            "star_5_horizontal",
+            "star_6_vertical",
+            "star_6_horizontal",
+            "star_7_vertical",
+            "star_7_horizontal",
+            "star_8_vertical",
+            "star_8_horizontal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lemon_linen_002",
+      "number": 2,
+      "image": {
+        "url": "images/lemon_linen_002.json"
+      },
+      "colors": [
+        {
+          "id": "shade_01",
+          "target": "#D0B489",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            5,
+            1,
+            1
+          ],
+          "regions": [
+            "underpainting",
+            "shade_01_area_002",
+            "shade_01_area_004",
+            "shade_01_area_007",
+            "shade_01_area_014",
+            "shade_01_area_015",
+            "shade_01_area_016",
+            "shade_01_area_017",
+            "shade_01_area_022",
+            "shade_01_area_027",
+            "shade_01_area_029",
+            "shade_01_area_031",
+            "shade_01_area_032",
+            "shade_01_area_033",
+            "shade_01_area_039",
+            "shade_01_area_040",
+            "shade_01_area_050",
+            "shade_01_area_055",
+            "shade_01_area_061",
+            "shade_01_area_073",
+            "shade_01_area_075",
+            "shade_01_area_076",
+            "shade_01_area_077",
+            "shade_01_area_086",
+            "shade_01_area_100",
+            "shade_01_area_102",
+            "shade_01_area_117",
+            "shade_01_area_119",
+            "shade_01_area_123",
+            "shade_01_area_124",
+            "shade_01_area_126",
+            "shade_01_area_127"
+          ]
+        },
+        {
+          "id": "shade_08",
+          "target": "#D8B193",
+          "pigments": [
+            "white",
+            "orange",
+            "violet"
+          ],
+          "recipe": [
+            7,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_08_area_006",
+            "shade_08_area_009",
+            "shade_08_area_010",
+            "shade_08_area_059",
+            "shade_08_area_079",
+            "shade_08_area_087",
+            "shade_08_area_092",
+            "shade_08_area_101",
+            "shade_08_area_118"
+          ]
+        },
+        {
+          "id": "shade_04",
+          "target": "#DFCCA8",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            14,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_04_area_008",
+            "shade_04_area_012",
+            "shade_04_area_030",
+            "shade_04_area_035",
+            "shade_04_area_080",
+            "shade_04_area_089",
+            "shade_04_area_094",
+            "shade_04_area_097",
+            "shade_04_area_107",
+            "shade_04_area_111",
+            "shade_04_area_120",
+            "shade_04_area_121",
+            "shade_04_area_122"
+          ]
+        },
+        {
+          "id": "shade_10",
+          "target": "#6F9348",
+          "pigments": [
+            "lemon",
+            "magenta",
+            "phthalo_blue"
+          ],
+          "recipe": [
+            13,
+            1,
+            3
+          ],
+          "regions": [
+            "shade_10_area_003",
+            "shade_10_area_005",
+            "shade_10_area_034",
+            "shade_10_area_069",
+            "shade_10_area_109",
+            "shade_10_area_110",
+            "shade_10_area_115"
+          ]
+        },
+        {
+          "id": "shade_02",
+          "target": "#277643",
+          "pigments": [
+            "orange",
+            "ultramarine",
+            "phthalo_green"
+          ],
+          "recipe": [
+            2,
+            1,
+            2
+          ],
+          "regions": [
+            "shade_02_area_013",
+            "shade_02_area_037",
+            "shade_02_area_038",
+            "shade_02_area_042",
+            "shade_02_area_058",
+            "shade_02_area_112",
+            "shade_02_area_125"
+          ]
+        },
+        {
+          "id": "shade_09",
+          "target": "#D9B34D",
+          "pigments": [
+            "white",
+            "yellow",
+            "violet"
+          ],
+          "recipe": [
+            4,
+            6,
+            1
+          ],
+          "regions": [
+            "shade_09_area_024",
+            "shade_09_area_043",
+            "shade_09_area_060",
+            "shade_09_area_065",
+            "shade_09_area_078",
+            "shade_09_area_082",
+            "shade_09_area_096"
+          ]
+        },
+        {
+          "id": "shade_06",
+          "target": "#D28028",
+          "pigments": [
+            "lemon",
+            "orange",
+            "violet"
+          ],
+          "recipe": [
+            2,
+            7,
+            1
+          ],
+          "regions": [
+            "shade_06_area_045",
+            "shade_06_area_046",
+            "shade_06_area_047",
+            "shade_06_area_049",
+            "shade_06_area_051",
+            "shade_06_area_052",
+            "shade_06_area_054",
+            "shade_06_area_063",
+            "shade_06_area_064",
+            "shade_06_area_066",
+            "shade_06_area_067",
+            "shade_06_area_072",
+            "shade_06_area_083",
+            "shade_06_area_085",
+            "shade_06_area_095",
+            "shade_06_area_113",
+            "shade_06_area_116"
+          ]
+        },
+        {
+          "id": "shade_07",
+          "target": "#B65425",
+          "pigments": [
+            "orange",
+            "red",
+            "black"
+          ],
+          "recipe": [
+            9,
+            3,
+            1
+          ],
+          "regions": [
+            "shade_07_area_011",
+            "shade_07_area_023",
+            "shade_07_area_026",
+            "shade_07_area_028",
+            "shade_07_area_036",
+            "shade_07_area_053",
+            "shade_07_area_056",
+            "shade_07_area_070",
+            "shade_07_area_071",
+            "shade_07_area_074",
+            "shade_07_area_091",
+            "shade_07_area_093",
+            "shade_07_area_104"
+          ]
+        },
+        {
+          "id": "shade_05",
+          "target": "#DECB8D",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            12,
+            2,
+            1
+          ],
+          "regions": [
+            "shade_05_area_001",
+            "shade_05_area_018",
+            "shade_05_area_019",
+            "shade_05_area_020",
+            "shade_05_area_021",
+            "shade_05_area_025",
+            "shade_05_area_041",
+            "shade_05_area_044",
+            "shade_05_area_057",
+            "shade_05_area_068",
+            "shade_05_area_081",
+            "shade_05_area_088",
+            "shade_05_area_090",
+            "shade_05_area_098"
+          ]
+        },
+        {
+          "id": "shade_03",
+          "target": "#E9A634",
+          "pigments": [
+            "lemon",
+            "red",
+            "violet"
+          ],
+          "recipe": [
+            17,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_03_area_048",
+            "shade_03_area_062",
+            "shade_03_area_084",
+            "shade_03_area_099",
+            "shade_03_area_103",
+            "shade_03_area_105",
+            "shade_03_area_106",
+            "shade_03_area_108",
+            "shade_03_area_114"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiet_pond_003",
+      "number": 3,
+      "image": {
+        "url": "images/quiet_pond_003.json"
+      },
+      "colors": [
+        {
+          "id": "shade_01",
+          "target": "#69A7AB",
+          "pigments": [
+            "white",
+            "yellow",
+            "ultramarine"
+          ],
+          "recipe": [
+            12,
+            1,
+            6
+          ],
+          "regions": [
+            "underpainting",
+            "shade_01_area_003",
+            "shade_01_area_006",
+            "shade_01_area_009",
+            "shade_01_area_010",
+            "shade_01_area_024",
+            "shade_01_area_038",
+            "shade_01_area_040",
+            "shade_01_area_056",
+            "shade_01_area_062",
+            "shade_01_area_101",
+            "shade_01_area_112",
+            "shade_01_area_115",
+            "shade_01_area_120",
+            "shade_01_area_154",
+            "shade_01_area_162",
+            "shade_01_area_163",
+            "shade_01_area_171",
+            "shade_01_area_174",
+            "shade_01_area_175",
+            "shade_01_area_177"
+          ]
+        },
+        {
+          "id": "shade_04",
+          "target": "#005288",
+          "pigments": [
+            "ultramarine",
+            "phthalo_green"
+          ],
+          "recipe": [
+            6,
+            1
+          ],
+          "regions": [
+            "shade_04_area_002",
+            "shade_04_area_004",
+            "shade_04_area_008",
+            "shade_04_area_018",
+            "shade_04_area_021",
+            "shade_04_area_022",
+            "shade_04_area_023",
+            "shade_04_area_049",
+            "shade_04_area_055",
+            "shade_04_area_065",
+            "shade_04_area_070",
+            "shade_04_area_077",
+            "shade_04_area_080",
+            "shade_04_area_090",
+            "shade_04_area_095",
+            "shade_04_area_097",
+            "shade_04_area_102",
+            "shade_04_area_103",
+            "shade_04_area_105",
+            "shade_04_area_125",
+            "shade_04_area_130",
+            "shade_04_area_138",
+            "shade_04_area_147",
+            "shade_04_area_150",
+            "shade_04_area_153",
+            "shade_04_area_161",
+            "shade_04_area_166",
+            "shade_04_area_180",
+            "shade_04_area_184",
+            "duck_eye_1",
+            "duck_eye_2",
+            "duck_eye_3"
+          ]
+        },
+        {
+          "id": "shade_08",
+          "target": "#88ACCD",
+          "pigments": [
+            "white",
+            "ultramarine",
+            "black"
+          ],
+          "recipe": [
+            13,
+            3,
+            1
+          ],
+          "regions": [
+            "shade_08_area_029",
+            "shade_08_area_032",
+            "shade_08_area_043",
+            "shade_08_area_064",
+            "shade_08_area_072",
+            "shade_08_area_073",
+            "shade_08_area_081",
+            "shade_08_area_084",
+            "shade_08_area_089",
+            "shade_08_area_114",
+            "shade_08_area_117",
+            "shade_08_area_124",
+            "shade_08_area_127",
+            "shade_08_area_139",
+            "shade_08_area_149",
+            "shade_08_area_170",
+            "shade_08_area_183"
+          ]
+        },
+        {
+          "id": "shade_09",
+          "target": "#7BA68C",
+          "pigments": [
+            "white",
+            "orange",
+            "ultramarine"
+          ],
+          "recipe": [
+            5,
+            1,
+            2
+          ],
+          "regions": [
+            "shade_09_area_017",
+            "shade_09_area_025",
+            "shade_09_area_026",
+            "shade_09_area_030",
+            "shade_09_area_035",
+            "shade_09_area_041",
+            "shade_09_area_042",
+            "shade_09_area_050",
+            "shade_09_area_052",
+            "shade_09_area_063",
+            "shade_09_area_083",
+            "shade_09_area_086",
+            "shade_09_area_087",
+            "shade_09_area_088",
+            "shade_09_area_093",
+            "shade_09_area_098",
+            "shade_09_area_100",
+            "shade_09_area_109",
+            "shade_09_area_118",
+            "shade_09_area_121",
+            "shade_09_area_123",
+            "shade_09_area_126",
+            "shade_09_area_132",
+            "shade_09_area_140",
+            "shade_09_area_148",
+            "shade_09_area_159",
+            "shade_09_area_165"
+          ]
+        },
+        {
+          "id": "shade_03",
+          "target": "#DFCCA8",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            14,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_03_area_034",
+            "shade_03_area_045",
+            "shade_03_area_047",
+            "shade_03_area_048",
+            "shade_03_area_057",
+            "shade_03_area_061",
+            "shade_03_area_067",
+            "shade_03_area_082",
+            "shade_03_area_085",
+            "shade_03_area_113",
+            "shade_03_area_116",
+            "shade_03_area_119",
+            "shade_03_area_142",
+            "shade_03_area_157"
+          ]
+        },
+        {
+          "id": "shade_06",
+          "target": "#6DA696",
+          "pigments": [
+            "white",
+            "red",
+            "phthalo_green"
+          ],
+          "recipe": [
+            12,
+            1,
+            3
+          ],
+          "regions": [
+            "shade_06_area_001",
+            "shade_06_area_005",
+            "shade_06_area_007",
+            "shade_06_area_011",
+            "shade_06_area_016",
+            "shade_06_area_019",
+            "shade_06_area_020",
+            "shade_06_area_033",
+            "shade_06_area_037",
+            "shade_06_area_046",
+            "shade_06_area_051",
+            "shade_06_area_053",
+            "shade_06_area_054",
+            "shade_06_area_074",
+            "shade_06_area_076",
+            "shade_06_area_079",
+            "shade_06_area_092",
+            "shade_06_area_096",
+            "shade_06_area_104",
+            "shade_06_area_110",
+            "shade_06_area_131",
+            "shade_06_area_134",
+            "shade_06_area_136",
+            "shade_06_area_137",
+            "shade_06_area_141",
+            "shade_06_area_144",
+            "shade_06_area_145",
+            "shade_06_area_146",
+            "shade_06_area_152",
+            "shade_06_area_156",
+            "shade_06_area_160",
+            "shade_06_area_164",
+            "shade_06_area_179",
+            "shade_06_area_181",
+            "shade_06_area_182"
+          ]
+        },
+        {
+          "id": "shade_07",
+          "target": "#D5BD93",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            7,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_07_area_031",
+            "shade_07_area_044",
+            "shade_07_area_058",
+            "shade_07_area_066",
+            "shade_07_area_068",
+            "shade_07_area_069",
+            "shade_07_area_071",
+            "shade_07_area_075",
+            "shade_07_area_078",
+            "shade_07_area_091",
+            "shade_07_area_094",
+            "shade_07_area_106",
+            "shade_07_area_111",
+            "shade_07_area_122",
+            "shade_07_area_128",
+            "shade_07_area_129",
+            "shade_07_area_151",
+            "shade_07_area_168",
+            "shade_07_area_172",
+            "shade_07_area_173"
+          ]
+        },
+        {
+          "id": "shade_10",
+          "target": "#87A779",
+          "pigments": [
+            "white",
+            "orange",
+            "ultramarine"
+          ],
+          "recipe": [
+            3,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_10_area_013",
+            "shade_10_area_014",
+            "shade_10_area_015",
+            "shade_10_area_028",
+            "shade_10_area_107",
+            "shade_10_area_135",
+            "shade_10_area_158",
+            "shade_10_area_169",
+            "shade_10_area_176"
+          ]
+        },
+        {
+          "id": "shade_05",
+          "target": "#8EB291",
+          "pigments": [
+            "white",
+            "orange",
+            "ultramarine"
+          ],
+          "recipe": [
+            12,
+            2,
+            3
+          ],
+          "regions": [
+            "shade_05_area_012",
+            "shade_05_area_027",
+            "shade_05_area_039",
+            "shade_05_area_060",
+            "shade_05_area_108",
+            "shade_05_area_133",
+            "shade_05_area_143",
+            "shade_05_area_155",
+            "shade_05_area_167",
+            "shade_05_area_178"
+          ]
+        },
+        {
+          "id": "shade_02",
+          "target": "#DCB07E",
+          "pigments": [
+            "white",
+            "orange",
+            "violet"
+          ],
+          "recipe": [
+            8,
+            2,
+            1
+          ],
+          "regions": [
+            "shade_02_area_036",
+            "shade_02_area_059",
+            "shade_02_area_099"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terracotta_iris_004",
+      "number": 4,
+      "image": {
+        "url": "images/terracotta_iris_004.json"
+      },
+      "colors": [
+        {
+          "id": "shade_08",
+          "target": "#C25A36",
+          "pigments": [
+            "yellow",
+            "orange",
+            "magenta",
+            "violet"
+          ],
+          "recipe": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "regions": [
+            "underpainting",
+            "shade_08_area_001",
+            "shade_08_area_003",
+            "shade_08_area_021",
+            "shade_08_area_023",
+            "shade_08_area_032",
+            "shade_08_area_036",
+            "shade_08_area_039",
+            "shade_08_area_076",
+            "shade_08_area_095",
+            "shade_08_area_097",
+            "shade_08_area_110",
+            "shade_08_area_127",
+            "shade_08_area_129",
+            "shade_08_area_131",
+            "shade_08_area_139",
+            "shade_08_area_140",
+            "shade_08_area_144",
+            "shade_08_area_155",
+            "shade_08_area_159",
+            "shade_08_area_167",
+            "shade_08_area_176",
+            "shade_08_area_177",
+            "shade_08_area_180",
+            "shade_08_area_184"
+          ]
+        },
+        {
+          "id": "shade_01",
+          "target": "#86343C",
+          "pigments": [
+            "yellow",
+            "red",
+            "magenta",
+            "violet"
+          ],
+          "recipe": [
+            1,
+            3,
+            1,
+            6
+          ],
+          "regions": [
+            "shade_01_area_016",
+            "shade_01_area_031",
+            "shade_01_area_033",
+            "shade_01_area_038",
+            "shade_01_area_041",
+            "shade_01_area_068",
+            "shade_01_area_086",
+            "shade_01_area_090",
+            "shade_01_area_094",
+            "shade_01_area_136",
+            "shade_01_area_141",
+            "shade_01_area_149",
+            "shade_01_area_158",
+            "shade_01_area_162",
+            "shade_01_area_164",
+            "shade_01_area_169",
+            "shade_01_area_171",
+            "shade_01_area_173",
+            "shade_01_area_178"
+          ]
+        },
+        {
+          "id": "shade_11",
+          "target": "#7D4177",
+          "pigments": [
+            "white",
+            "red",
+            "violet"
+          ],
+          "recipe": [
+            2,
+            1,
+            11
+          ],
+          "regions": [
+            "shade_11_area_010",
+            "shade_11_area_046",
+            "shade_11_area_047",
+            "shade_11_area_056",
+            "shade_11_area_063",
+            "shade_11_area_069",
+            "shade_11_area_070",
+            "shade_11_area_074",
+            "shade_11_area_089",
+            "shade_11_area_098",
+            "shade_11_area_105",
+            "shade_11_area_109",
+            "shade_11_area_116",
+            "shade_11_area_124",
+            "shade_11_area_135",
+            "shade_11_area_142"
+          ]
+        },
+        {
+          "id": "shade_04",
+          "target": "#B688A4",
+          "pigments": [
+            "white",
+            "orange",
+            "violet"
+          ],
+          "recipe": [
+            12,
+            1,
+            7
+          ],
+          "regions": [
+            "shade_04_area_005",
+            "shade_04_area_008",
+            "shade_04_area_009",
+            "shade_04_area_014",
+            "shade_04_area_018",
+            "shade_04_area_020",
+            "shade_04_area_026",
+            "shade_04_area_042",
+            "shade_04_area_048",
+            "shade_04_area_055",
+            "shade_04_area_057",
+            "shade_04_area_062",
+            "shade_04_area_064",
+            "shade_04_area_084",
+            "shade_04_area_100",
+            "shade_04_area_101",
+            "shade_04_area_104",
+            "shade_04_area_108",
+            "shade_04_area_137"
+          ]
+        },
+        {
+          "id": "shade_03",
+          "target": "#E58740",
+          "pigments": [
+            "lemon",
+            "magenta",
+            "violet"
+          ],
+          "recipe": [
+            14,
+            2,
+            1
+          ],
+          "regions": [
+            "shade_03_area_004",
+            "shade_03_area_034",
+            "shade_03_area_081",
+            "shade_03_area_096"
+          ]
+        },
+        {
+          "id": "shade_02",
+          "target": "#6E366E",
+          "pigments": [
+            "white",
+            "red",
+            "violet"
+          ],
+          "recipe": [
+            1,
+            1,
+            14
+          ],
+          "regions": [
+            "shade_02_area_037",
+            "shade_02_area_045",
+            "shade_02_area_050",
+            "shade_02_area_054",
+            "shade_02_area_091",
+            "shade_02_area_134",
+            "shade_02_area_150"
+          ]
+        },
+        {
+          "id": "shade_13",
+          "target": "#A14E50",
+          "pigments": [
+            "white",
+            "red",
+            "magenta",
+            "ultramarine"
+          ],
+          "recipe": [
+            3,
+            4,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_13_area_027",
+            "shade_13_area_052",
+            "shade_13_area_061",
+            "shade_13_area_071",
+            "shade_13_area_087",
+            "shade_13_area_092",
+            "shade_13_area_111",
+            "shade_13_area_113",
+            "shade_13_area_120",
+            "shade_13_area_122",
+            "shade_13_area_130",
+            "shade_13_area_145",
+            "shade_13_area_147",
+            "shade_13_area_148",
+            "shade_13_area_160",
+            "shade_13_area_161",
+            "shade_13_area_165",
+            "shade_13_area_172",
+            "shade_13_area_174",
+            "shade_13_area_181"
+          ]
+        },
+        {
+          "id": "shade_07",
+          "target": "#87A46B",
+          "pigments": [
+            "white",
+            "lemon",
+            "red",
+            "phthalo_green"
+          ],
+          "recipe": [
+            7,
+            2,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_07_area_066",
+            "shade_07_area_079",
+            "shade_07_area_103",
+            "shade_07_area_118",
+            "shade_07_area_119",
+            "shade_07_area_123",
+            "shade_07_area_146",
+            "shade_07_area_153",
+            "shade_07_area_154",
+            "shade_07_area_168",
+            "shade_07_area_170",
+            "shade_07_area_179"
+          ]
+        },
+        {
+          "id": "shade_09",
+          "target": "#8F4262",
+          "pigments": [
+            "white",
+            "yellow",
+            "magenta",
+            "violet"
+          ],
+          "recipe": [
+            1,
+            1,
+            2,
+            5
+          ],
+          "regions": [
+            "shade_09_area_015",
+            "shade_09_area_017",
+            "shade_09_area_030",
+            "shade_09_area_040",
+            "shade_09_area_043",
+            "shade_09_area_053",
+            "shade_09_area_058",
+            "shade_09_area_065",
+            "shade_09_area_072",
+            "shade_09_area_085",
+            "shade_09_area_088",
+            "shade_09_area_114",
+            "shade_09_area_126",
+            "shade_09_area_132",
+            "shade_09_area_143"
+          ]
+        },
+        {
+          "id": "shade_06",
+          "target": "#88A37C",
+          "pigments": [
+            "white",
+            "yellow",
+            "red",
+            "phthalo_green"
+          ],
+          "recipe": [
+            8,
+            1,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_06_area_049",
+            "shade_06_area_075",
+            "shade_06_area_112",
+            "shade_06_area_115",
+            "shade_06_area_117",
+            "shade_06_area_133",
+            "shade_06_area_163",
+            "shade_06_area_166",
+            "shade_06_area_175",
+            "shade_06_area_182",
+            "shade_06_area_183"
+          ]
+        },
+        {
+          "id": "shade_12",
+          "target": "#C58788",
+          "pigments": [
+            "white",
+            "orange",
+            "magenta",
+            "black"
+          ],
+          "recipe": [
+            7,
+            1,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_12_area_002",
+            "shade_12_area_019",
+            "shade_12_area_051",
+            "shade_12_area_059",
+            "shade_12_area_060",
+            "shade_12_area_078",
+            "shade_12_area_083",
+            "shade_12_area_099",
+            "shade_12_area_102"
+          ]
+        },
+        {
+          "id": "shade_05",
+          "target": "#DFAF73",
+          "pigments": [
+            "white",
+            "orange",
+            "violet"
+          ],
+          "recipe": [
+            9,
+            3,
+            1
+          ],
+          "regions": [
+            "shade_05_area_012",
+            "shade_05_area_013",
+            "shade_05_area_024",
+            "shade_05_area_028",
+            "shade_05_area_029",
+            "shade_05_area_035",
+            "shade_05_area_067",
+            "shade_05_area_080",
+            "shade_05_area_082",
+            "shade_05_area_093",
+            "shade_05_area_106",
+            "shade_05_area_107",
+            "shade_05_area_125",
+            "shade_05_area_128",
+            "shade_05_area_138",
+            "shade_05_area_151",
+            "shade_05_area_152",
+            "shade_05_area_156",
+            "shade_05_area_157"
+          ]
+        },
+        {
+          "id": "shade_10",
+          "target": "#C79EBC",
+          "pigments": [
+            "white",
+            "magenta",
+            "black"
+          ],
+          "recipe": [
+            17,
+            1,
+            2
+          ],
+          "regions": [
+            "shade_10_area_006",
+            "shade_10_area_007",
+            "shade_10_area_011",
+            "shade_10_area_022",
+            "shade_10_area_025",
+            "shade_10_area_044",
+            "shade_10_area_073",
+            "shade_10_area_077",
+            "shade_10_area_121"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garden_lantern_005",
+      "number": 5,
+      "image": {
+        "url": "images/garden_lantern_005.json"
+      },
+      "colors": [
+        {
+          "id": "shade_07",
+          "target": "#6CA5AD",
+          "pigments": [
+            "white",
+            "violet",
+            "phthalo_green",
+            "black"
+          ],
+          "recipe": [
+            8,
+            1,
+            1,
+            1
+          ],
+          "regions": [
+            "underpainting",
+            "shade_07_area_001",
+            "shade_07_area_005",
+            "shade_07_area_007",
+            "shade_07_area_021",
+            "shade_07_area_028",
+            "shade_07_area_082",
+            "shade_07_area_102",
+            "shade_07_area_113",
+            "shade_07_area_134",
+            "shade_07_area_184"
+          ]
+        },
+        {
+          "id": "shade_11",
+          "target": "#277643",
+          "pigments": [
+            "orange",
+            "ultramarine",
+            "phthalo_green"
+          ],
+          "recipe": [
+            2,
+            1,
+            2
+          ],
+          "regions": [
+            "shade_11_area_003",
+            "shade_11_area_009",
+            "shade_11_area_032",
+            "shade_11_area_049",
+            "shade_11_area_081",
+            "shade_11_area_175",
+            "shade_11_area_183",
+            "shade_11_area_185",
+            "shade_11_area_186",
+            "shade_04_area_015",
+            "shade_04_area_016",
+            "shade_04_area_024",
+            "shade_04_area_054",
+            "shade_04_area_086",
+            "shade_04_area_127",
+            "lamp_post",
+            "lamp_cap",
+            "lamp_frame",
+            "lamp_center_rail"
+          ]
+        },
+        {
+          "id": "shade_01",
+          "target": "#0B825F",
+          "pigments": [
+            "yellow",
+            "phthalo_blue",
+            "cerulean"
+          ],
+          "recipe": [
+            2,
+            3,
+            3
+          ],
+          "regions": [
+            "shade_01_area_002",
+            "shade_01_area_004",
+            "shade_01_area_006",
+            "shade_01_area_008",
+            "shade_01_area_017",
+            "shade_01_area_018",
+            "shade_01_area_023",
+            "shade_01_area_029",
+            "shade_01_area_068",
+            "shade_01_area_070",
+            "shade_01_area_071",
+            "shade_01_area_077",
+            "shade_01_area_096",
+            "shade_01_area_105",
+            "shade_01_area_120",
+            "shade_01_area_152",
+            "shade_01_area_163",
+            "shade_01_area_168",
+            "shade_01_area_174",
+            "shade_01_area_181"
+          ]
+        },
+        {
+          "id": "shade_14",
+          "target": "#36753A",
+          "pigments": [
+            "orange",
+            "phthalo_blue",
+            "phthalo_green"
+          ],
+          "recipe": [
+            3,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_14_area_011",
+            "shade_14_area_014",
+            "shade_14_area_020",
+            "shade_14_area_031",
+            "shade_14_area_041",
+            "shade_14_area_058",
+            "shade_14_area_063",
+            "shade_14_area_074",
+            "shade_14_area_079",
+            "shade_14_area_095",
+            "shade_14_area_108",
+            "shade_14_area_116",
+            "shade_14_area_125",
+            "shade_14_area_133",
+            "shade_14_area_159",
+            "shade_14_area_161",
+            "shade_14_area_170",
+            "shade_14_area_173",
+            "shade_14_area_179"
+          ]
+        },
+        {
+          "id": "shade_08",
+          "target": "#3F8047",
+          "pigments": [
+            "yellow",
+            "violet",
+            "phthalo_green"
+          ],
+          "recipe": [
+            2,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_08_area_010",
+            "shade_08_area_013",
+            "shade_08_area_019",
+            "shade_08_area_025",
+            "shade_08_area_026",
+            "shade_08_area_037",
+            "shade_08_area_045",
+            "shade_08_area_046",
+            "shade_08_area_135",
+            "shade_08_area_156",
+            "shade_08_area_180"
+          ]
+        },
+        {
+          "id": "shade_05",
+          "target": "#6F9348",
+          "pigments": [
+            "lemon",
+            "magenta",
+            "phthalo_blue"
+          ],
+          "recipe": [
+            13,
+            1,
+            3
+          ],
+          "regions": [
+            "shade_05_area_038",
+            "shade_05_area_039",
+            "shade_05_area_047",
+            "shade_05_area_048",
+            "shade_05_area_050",
+            "shade_05_area_053",
+            "shade_05_area_055",
+            "shade_05_area_076",
+            "shade_05_area_085",
+            "shade_05_area_087",
+            "shade_05_area_097",
+            "shade_05_area_104",
+            "shade_05_area_111",
+            "shade_05_area_115",
+            "shade_05_area_119",
+            "shade_05_area_124",
+            "shade_05_area_139",
+            "shade_05_area_140",
+            "shade_05_area_145",
+            "shade_05_area_148",
+            "shade_05_area_160",
+            "shade_05_area_165",
+            "shade_05_area_172",
+            "shade_05_area_177"
+          ]
+        },
+        {
+          "id": "shade_09",
+          "target": "#507932",
+          "pigments": [
+            "orange",
+            "ultramarine",
+            "phthalo_green"
+          ],
+          "recipe": [
+            6,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_09_area_012",
+            "shade_09_area_027",
+            "shade_09_area_030",
+            "shade_09_area_034",
+            "shade_09_area_035",
+            "shade_09_area_052",
+            "shade_09_area_064",
+            "shade_09_area_065",
+            "shade_09_area_072",
+            "shade_09_area_080",
+            "shade_09_area_101",
+            "shade_09_area_109",
+            "shade_09_area_110",
+            "shade_09_area_122",
+            "shade_09_area_132",
+            "shade_09_area_138",
+            "shade_09_area_158",
+            "shade_09_area_169",
+            "shade_09_area_182"
+          ]
+        },
+        {
+          "id": "shade_10",
+          "target": "#5B8741",
+          "pigments": [
+            "yellow",
+            "magenta",
+            "phthalo_green"
+          ],
+          "recipe": [
+            9,
+            1,
+            3
+          ],
+          "regions": [
+            "shade_10_area_022",
+            "shade_10_area_033",
+            "shade_10_area_036",
+            "shade_10_area_043",
+            "shade_10_area_044",
+            "shade_10_area_057",
+            "shade_10_area_062",
+            "shade_10_area_067",
+            "shade_10_area_069",
+            "shade_10_area_078",
+            "shade_10_area_083",
+            "shade_10_area_089",
+            "shade_10_area_099",
+            "shade_10_area_103",
+            "shade_10_area_106",
+            "shade_10_area_107",
+            "shade_10_area_118",
+            "shade_10_area_121",
+            "shade_10_area_123",
+            "shade_10_area_129",
+            "shade_10_area_130",
+            "shade_10_area_131",
+            "shade_10_area_137",
+            "shade_10_area_143",
+            "shade_10_area_147",
+            "shade_10_area_157",
+            "shade_10_area_166",
+            "shade_10_area_167",
+            "shade_10_area_171",
+            "shade_10_area_176",
+            "shade_10_area_178"
+          ]
+        },
+        {
+          "id": "shade_13",
+          "target": "#87A46B",
+          "pigments": [
+            "white",
+            "lemon",
+            "red",
+            "phthalo_green"
+          ],
+          "recipe": [
+            7,
+            2,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_13_area_040",
+            "shade_13_area_056",
+            "shade_13_area_061",
+            "shade_13_area_066",
+            "shade_13_area_075",
+            "shade_13_area_090",
+            "shade_13_area_092",
+            "shade_13_area_112",
+            "shade_13_area_144",
+            "shade_13_area_150",
+            "shade_13_area_151",
+            "shade_13_area_153",
+            "shade_13_area_162"
+          ]
+        },
+        {
+          "id": "shade_02",
+          "target": "#C2BF61",
+          "pigments": [
+            "white",
+            "yellow",
+            "black"
+          ],
+          "recipe": [
+            7,
+            4,
+            1
+          ],
+          "regions": [
+            "shade_02_area_042",
+            "shade_02_area_059",
+            "shade_02_area_060",
+            "shade_02_area_073",
+            "shade_02_area_093",
+            "shade_02_area_094",
+            "shade_02_area_100",
+            "shade_02_area_114",
+            "shade_02_area_128",
+            "shade_02_area_136",
+            "shade_02_area_142",
+            "shade_02_area_146",
+            "shade_02_area_154",
+            "shade_02_area_155"
+          ]
+        },
+        {
+          "id": "shade_06",
+          "target": "#CBB776",
+          "pigments": [
+            "white",
+            "orange",
+            "black"
+          ],
+          "recipe": [
+            11,
+            3,
+            1
+          ],
+          "regions": [
+            "shade_06_area_088"
+          ]
+        },
+        {
+          "id": "shade_12",
+          "target": "#88A37C",
+          "pigments": [
+            "white",
+            "yellow",
+            "red",
+            "phthalo_green"
+          ],
+          "recipe": [
+            8,
+            1,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_12_area_051",
+            "shade_12_area_084",
+            "shade_12_area_098",
+            "shade_12_area_117",
+            "shade_12_area_126",
+            "shade_12_area_141",
+            "shade_12_area_149",
+            "shade_12_area_164"
+          ]
+        },
+        {
+          "id": "shade_03",
+          "target": "#DFCCA8",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            14,
+            1,
+            1
+          ],
+          "regions": [
+            "shade_03_area_091"
           ]
         }
       ]

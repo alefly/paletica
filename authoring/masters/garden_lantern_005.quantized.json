@@ -1,0 +1,286 @@
+[
+  {
+    "id": "shade_01",
+    "reference": "#406458",
+    "pixels": 9195,
+    "regions": [
+      "shade_01_area_002",
+      "shade_01_area_004",
+      "shade_01_area_006",
+      "shade_01_area_008",
+      "shade_01_area_017",
+      "shade_01_area_018",
+      "shade_01_area_023",
+      "shade_01_area_029",
+      "shade_01_area_068",
+      "shade_01_area_070",
+      "shade_01_area_071",
+      "shade_01_area_077",
+      "shade_01_area_096",
+      "shade_01_area_105",
+      "shade_01_area_120",
+      "shade_01_area_152",
+      "shade_01_area_163",
+      "shade_01_area_168",
+      "shade_01_area_174",
+      "shade_01_area_181"
+    ]
+  },
+  {
+    "id": "shade_02",
+    "reference": "#AFAC48",
+    "pixels": 3067,
+    "regions": [
+      "shade_02_area_042",
+      "shade_02_area_059",
+      "shade_02_area_060",
+      "shade_02_area_073",
+      "shade_02_area_093",
+      "shade_02_area_094",
+      "shade_02_area_100",
+      "shade_02_area_114",
+      "shade_02_area_128",
+      "shade_02_area_136",
+      "shade_02_area_142",
+      "shade_02_area_146",
+      "shade_02_area_154",
+      "shade_02_area_155"
+    ]
+  },
+  {
+    "id": "shade_03",
+    "reference": "#E9D9B0",
+    "pixels": 550,
+    "regions": [
+      "shade_03_area_091"
+    ]
+  },
+  {
+    "id": "shade_04",
+    "reference": "#292922",
+    "pixels": 12519,
+    "regions": [
+      "shade_04_area_015",
+      "shade_04_area_016",
+      "shade_04_area_024",
+      "shade_04_area_054",
+      "shade_04_area_086",
+      "shade_04_area_127"
+    ]
+  },
+  {
+    "id": "shade_05",
+    "reference": "#7A8945",
+    "pixels": 4373,
+    "regions": [
+      "shade_05_area_038",
+      "shade_05_area_039",
+      "shade_05_area_047",
+      "shade_05_area_048",
+      "shade_05_area_050",
+      "shade_05_area_053",
+      "shade_05_area_055",
+      "shade_05_area_076",
+      "shade_05_area_085",
+      "shade_05_area_087",
+      "shade_05_area_097",
+      "shade_05_area_104",
+      "shade_05_area_111",
+      "shade_05_area_115",
+      "shade_05_area_119",
+      "shade_05_area_124",
+      "shade_05_area_139",
+      "shade_05_area_140",
+      "shade_05_area_145",
+      "shade_05_area_148",
+      "shade_05_area_160",
+      "shade_05_area_165",
+      "shade_05_area_172",
+      "shade_05_area_177"
+    ]
+  },
+  {
+    "id": "shade_06",
+    "reference": "#BDAD6D",
+    "pixels": 857,
+    "regions": [
+      "shade_06_area_088"
+    ]
+  },
+  {
+    "id": "shade_07",
+    "reference": "#567D75",
+    "pixels": 36111,
+    "regions": [
+      "shade_07_area_001",
+      "shade_07_area_005",
+      "shade_07_area_007",
+      "shade_07_area_021",
+      "shade_07_area_028",
+      "shade_07_area_082",
+      "shade_07_area_102",
+      "shade_07_area_113",
+      "shade_07_area_134",
+      "shade_07_area_184"
+    ]
+  },
+  {
+    "id": "shade_08",
+    "reference": "#37432F",
+    "pixels": 4891,
+    "regions": [
+      "shade_08_area_010",
+      "shade_08_area_013",
+      "shade_08_area_019",
+      "shade_08_area_025",
+      "shade_08_area_026",
+      "shade_08_area_037",
+      "shade_08_area_045",
+      "shade_08_area_046",
+      "shade_08_area_135",
+      "shade_08_area_156",
+      "shade_08_area_180"
+    ]
+  },
+  {
+    "id": "shade_09",
+    "reference": "#546B44",
+    "pixels": 4272,
+    "regions": [
+      "shade_09_area_012",
+      "shade_09_area_027",
+      "shade_09_area_030",
+      "shade_09_area_034",
+      "shade_09_area_035",
+      "shade_09_area_052",
+      "shade_09_area_064",
+      "shade_09_area_065",
+      "shade_09_area_072",
+      "shade_09_area_080",
+      "shade_09_area_101",
+      "shade_09_area_109",
+      "shade_09_area_110",
+      "shade_09_area_122",
+      "shade_09_area_132",
+      "shade_09_area_138",
+      "shade_09_area_158",
+      "shade_09_area_169",
+      "shade_09_area_182"
+    ]
+  },
+  {
+    "id": "shade_10",
+    "reference": "#667A43",
+    "pixels": 3929,
+    "regions": [
+      "shade_10_area_022",
+      "shade_10_area_033",
+      "shade_10_area_036",
+      "shade_10_area_043",
+      "shade_10_area_044",
+      "shade_10_area_057",
+      "shade_10_area_062",
+      "shade_10_area_067",
+      "shade_10_area_069",
+      "shade_10_area_078",
+      "shade_10_area_083",
+      "shade_10_area_089",
+      "shade_10_area_099",
+      "shade_10_area_103",
+      "shade_10_area_106",
+      "shade_10_area_107",
+      "shade_10_area_118",
+      "shade_10_area_121",
+      "shade_10_area_123",
+      "shade_10_area_129",
+      "shade_10_area_130",
+      "shade_10_area_131",
+      "shade_10_area_137",
+      "shade_10_area_143",
+      "shade_10_area_147",
+      "shade_10_area_157",
+      "shade_10_area_166",
+      "shade_10_area_167",
+      "shade_10_area_171",
+      "shade_10_area_176",
+      "shade_10_area_178"
+    ]
+  },
+  {
+    "id": "shade_11",
+    "reference": "#2E4C42",
+    "pixels": 12927,
+    "regions": [
+      "shade_11_area_003",
+      "shade_11_area_009",
+      "shade_11_area_032",
+      "shade_11_area_049",
+      "shade_11_area_081",
+      "shade_11_area_175",
+      "shade_11_area_183",
+      "shade_11_area_185",
+      "shade_11_area_186"
+    ]
+  },
+  {
+    "id": "shade_12",
+    "reference": "#768B5F",
+    "pixels": 629,
+    "regions": [
+      "shade_12_area_051",
+      "shade_12_area_084",
+      "shade_12_area_098",
+      "shade_12_area_117",
+      "shade_12_area_126",
+      "shade_12_area_141",
+      "shade_12_area_149",
+      "shade_12_area_164"
+    ]
+  },
+  {
+    "id": "shade_13",
+    "reference": "#929946",
+    "pixels": 3739,
+    "regions": [
+      "shade_13_area_040",
+      "shade_13_area_056",
+      "shade_13_area_061",
+      "shade_13_area_066",
+      "shade_13_area_075",
+      "shade_13_area_090",
+      "shade_13_area_092",
+      "shade_13_area_112",
+      "shade_13_area_144",
+      "shade_13_area_150",
+      "shade_13_area_151",
+      "shade_13_area_153",
+      "shade_13_area_162"
+    ]
+  },
+  {
+    "id": "shade_14",
+    "reference": "#435A3C",
+    "pixels": 5341,
+    "regions": [
+      "shade_14_area_011",
+      "shade_14_area_014",
+      "shade_14_area_020",
+      "shade_14_area_031",
+      "shade_14_area_041",
+      "shade_14_area_058",
+      "shade_14_area_063",
+      "shade_14_area_074",
+      "shade_14_area_079",
+      "shade_14_area_095",
+      "shade_14_area_108",
+      "shade_14_area_116",
+      "shade_14_area_125",
+      "shade_14_area_133",
+      "shade_14_area_159",
+      "shade_14_area_161",
+      "shade_14_area_170",
+      "shade_14_area_173",
+      "shade_14_area_179"
+    ]
+  }
+]

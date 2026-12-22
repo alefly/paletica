@@ -1,0 +1,190 @@
+[
+  {
+    "id": "shade_01",
+    "reference": "#5A847D",
+    "designReference": "#5A847D",
+    "deltaE00": 12.644,
+    "target": "#69A7AB",
+    "pigments": [
+      "white",
+      "yellow",
+      "ultramarine"
+    ],
+    "recipe": [
+      12,
+      1,
+      6
+    ],
+    "source": "colors_1722.csv",
+    "row": 1164
+  },
+  {
+    "id": "shade_04",
+    "reference": "#43645E",
+    "designReference": "#43645E",
+    "deltaE00": 23.376,
+    "target": "#005288",
+    "pigments": [
+      "ultramarine",
+      "phthalo_green"
+    ],
+    "recipe": [
+      6,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 143
+  },
+  {
+    "id": "shade_08",
+    "reference": "#A2A29D",
+    "designReference": "#A2A29D",
+    "deltaE00": 17.501,
+    "target": "#88ACCD",
+    "pigments": [
+      "white",
+      "ultramarine",
+      "black"
+    ],
+    "recipe": [
+      13,
+      3,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1247
+  },
+  {
+    "id": "shade_09",
+    "reference": "#808B7D",
+    "designReference": "#808B7D",
+    "deltaE00": 12.196,
+    "target": "#7BA68C",
+    "pigments": [
+      "white",
+      "orange",
+      "ultramarine"
+    ],
+    "recipe": [
+      5,
+      1,
+      2
+    ],
+    "source": "colors_1722.csv",
+    "row": 921
+  },
+  {
+    "id": "shade_03",
+    "reference": "#CCC1B0",
+    "designReference": "#CCC1B0",
+    "deltaE00": 6.866,
+    "target": "#DFCCA8",
+    "pigments": [
+      "white",
+      "lemon",
+      "violet"
+    ],
+    "recipe": [
+      14,
+      1,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 62
+  },
+  {
+    "id": "shade_06",
+    "reference": "#5D7061",
+    "designReference": "#5D7061",
+    "deltaE00": 19.887,
+    "target": "#6DA696",
+    "pigments": [
+      "white",
+      "red",
+      "phthalo_green"
+    ],
+    "recipe": [
+      12,
+      1,
+      3
+    ],
+    "source": "colors_1722.csv",
+    "row": 1176
+  },
+  {
+    "id": "shade_07",
+    "reference": "#A69E86",
+    "designReference": "#A69E86",
+    "deltaE00": 11.751,
+    "target": "#D5BD93",
+    "pigments": [
+      "white",
+      "lemon",
+      "violet"
+    ],
+    "recipe": [
+      7,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 612
+  },
+  {
+    "id": "shade_10",
+    "reference": "#878C5E",
+    "designReference": "#878C5E",
+    "deltaE00": 10.507,
+    "target": "#87A779",
+    "pigments": [
+      "white",
+      "orange",
+      "ultramarine"
+    ],
+    "recipe": [
+      3,
+      1,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 93
+  },
+  {
+    "id": "shade_05",
+    "reference": "#6B7855",
+    "designReference": "#6B7855",
+    "deltaE00": 19.596,
+    "target": "#8EB291",
+    "pigments": [
+      "white",
+      "orange",
+      "ultramarine"
+    ],
+    "recipe": [
+      12,
+      2,
+      3
+    ],
+    "source": "colors_1722.csv",
+    "row": 856
+  },
+  {
+    "id": "shade_02",
+    "reference": "#A67F49",
+    "designReference": "#A67F49",
+    "deltaE00": 15.537,
+    "target": "#DCB07E",
+    "pigments": [
+      "white",
+      "orange",
+      "violet"
+    ],
+    "recipe": [
+      8,
+      2,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 464
+  }
+]

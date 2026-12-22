@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "levels": [
+    {
+      "id": "starlit_path_001",
+      "number": 1,
+      "image": {
+        "url": "images/starlit_path_001.json"
+      },
+      "colors": [
+        {
+          "id": "sky",
+          "target": "#285298",
+          "pigments": [
+            "white",
+            "ultramarine",
+            "black"
+          ],
+          "recipe": [
+            1,
+            8,
+            1
+          ],
+          "regions": [
+            "sky"
+          ]
+        },
+        {
+          "id": "blue",
+          "target": "#6C78C1",
+          "pigments": [
+            "white",
+            "magenta",
+            "phthalo_blue"
+          ],
+          "recipe": [
+            5,
+            1,
+            2
+          ],
+          "regions": [
+            "blue"
+          ]
+        },
+        {
+          "id": "violet",
+          "target": "#AD92BA",
+          "pigments": [
+            "white",
+            "violet",
+            "black"
+          ],
+          "recipe": [
+            7,
+            2,
+            1
+          ],
+          "regions": [
+            "violet"
+          ]
+        },
+        {
+          "id": "rose",
+          "target": "#C88AB6",
+          "pigments": [
+            "white",
+            "magenta",
+            "black"
+          ],
+          "recipe": [
+            8,
+            1,
+            1
+          ],
+          "regions": [
+            "rose"
+          ]
+        },
+        {
+          "id": "gold",
+          "target": "#D5BD93",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            7,
+            1,
+            1
+          ],
+          "regions": [
+            "gold"
+          ]
+        }
+      ]
+    }
+  ]
+}

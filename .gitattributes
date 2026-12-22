@@ -6,3 +6,4 @@
 *.json -text
 internal/web/assets/app-ads.txt -text
 *.csv -text
+*.timer text eol=lf

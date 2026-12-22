@@ -1,0 +1,14 @@
+[Unit]
+Description=Update Paletica from origin/main
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+Group=@GROUP@
+WorkingDirectory=@PATH_DIR@
+ExecStart=/bin/bash "@EXEC_DIR@/bin/.autoupdate-runner.sh"
+Environment=GIT_TERMINAL_PROMPT=0
+TimeoutStartSec=20min
+UMask=0022

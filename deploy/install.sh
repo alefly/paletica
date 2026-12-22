@@ -56,4 +56,4 @@ systemd-analyze verify "$UNIT_FILE"
 "${SUDO[@]}" systemctl restart paletica
 curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
   --max-time 3 "http://$LISTEN_ADDR/healthz"
-printf '\nPaletica runs as %s from %s. See docs/DEPLOY.md for nginx.\n' "$(id -un)" "$PROJECT_DIR"
+printf '\nPaletica runs as %s from %s. See docs/DEPLOY.md for Caddy/nginx and automatic updates.\n' "$(id -un)" "$PROJECT_DIR"

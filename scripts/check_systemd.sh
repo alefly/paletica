@@ -8,12 +8,16 @@ trap 'rm -rf -- "$TEST_DIR"' EXIT
 for NAME in plain 'space % amp&'; do
   CHECKOUT="$TEST_DIR/$NAME"
   mkdir -p "$CHECKOUT/deploy" "$CHECKOUT/bin"
-  cp "$ROOT_DIR/deploy/render-service.sh" "$ROOT_DIR/deploy/paletica.service" "$CHECKOUT/deploy/"
+  cp "$ROOT_DIR/deploy/render-service.sh" "$ROOT_DIR/deploy/paletica.service" "$ROOT_DIR/deploy/paletica-update.service" "$CHECKOUT/deploy/"
   cp "$ROOT_DIR/deploy/paletica.env" "$CHECKOUT/paletica.env"
   printf '#!/bin/sh\nexit 0\n' > "$CHECKOUT/bin/paletica"
   chmod 0755 "$CHECKOUT/bin/paletica"
   bash "$CHECKOUT/deploy/render-service.sh" > "$TEST_DIR/paletica-check.service"
   systemd-analyze verify "$TEST_DIR/paletica-check.service"
+  cp "$ROOT_DIR/deploy/update-main.sh" "$CHECKOUT/bin/.autoupdate-runner.sh"
+  bash "$CHECKOUT/deploy/render-service.sh" paletica-update.service > "$TEST_DIR/paletica-update.service"
+  cp "$ROOT_DIR/deploy/paletica-update.timer" "$TEST_DIR/paletica-update.timer"
+  systemd-analyze verify "$TEST_DIR/paletica-update.service" "$TEST_DIR/paletica-update.timer"
   # Verify the old quoted WorkingDirectory reproduces the reported failure.
   sed 's|^WorkingDirectory=\(.*\)$|WorkingDirectory="\1"|' \
     "$TEST_DIR/paletica-check.service" > "$TEST_DIR/paletica-legacy.service"

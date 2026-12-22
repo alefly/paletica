@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Paletica main for updates every minute
+
+[Timer]
+OnActiveSec=10s
+OnUnitInactiveSec=1min
+AccuracySec=1s
+Unit=paletica-update.service
+
+[Install]
+WantedBy=timers.target

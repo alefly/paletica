@@ -1,0 +1,28 @@
+[Unit]
+Description=Paletica public website and level API
+After=network.target
+
+[Service]
+Type=simple
+User=@USER@
+Group=@GROUP@
+WorkingDirectory="@PROJECT_DIR@"
+EnvironmentFile="-@PROJECT_DIR@/paletica.env"
+ExecStart="@EXEC_DIR@/bin/paletica" serve
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=15s
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

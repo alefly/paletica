@@ -1,0 +1,145 @@
+# Развёртывание из Git под существующим пользователем
+
+Репозиторий: https://github.com/alefly/paletica . На Ubuntu нужен Go >=1.25, Git, nginx и curl. Войдите на сервер тем же пользователем, под которым хотите запускать Paletica. Отдельная учётная запись не создаётся. Проект работает из своего checkout; бинарник лежит в bin/, опубликованные ресурсы — в data/content/.
+
+## Первый запуск на Ubuntu
+
+```sh
+export PATH=/usr/local/go/bin:$PATH
+go version
+git clone https://github.com/alefly/paletica.git "$HOME/paletica"
+cd "$HOME/paletica"
+bash deploy/install.sh
+```
+
+`install.sh` запускается обычной командой bash, без sudo перед всей командой. Он использует текущие UID/GID, проверяет код, собирает bin/paletica.new, инициализирует каталог при первом запуске и заменяет бинарник через rename. Для установки systemd-unit и nginx-snippet и управления службой скрипт сам вызывает sudo, если текущий пользователь не root. При входе как root служба тоже работает как root.
+
+Если nginx/curl ещё не установлены:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y nginx curl
+```
+
+Проверка:
+
+```sh
+sudo systemctl status paletica --no-pager
+systemctl show paletica -p User -p Group -p WorkingDirectory
+curl -fsS http://127.0.0.1:8092/healthz
+curl -fsS 'http://127.0.0.1:8092/v1/levels?schema=1&limit=10'
+```
+
+User/Group в unit задаются числовыми ID текущего пользователя и группы. Это существующая учётная запись, а не новый пользователь. Служба запускается при загрузке Ubuntu; закрытие SSH-сессии её не останавливает.
+
+## Обновление кода
+
+```sh
+export PATH=/usr/local/go/bin:$PATH
+cd "$HOME/paletica"
+git pull --ff-only
+bash deploy/install.sh
+```
+
+Существующий опубликованный каталог сохраняется. Изменение исходных resources в Git само по себе не меняет активные уровни; публикация контента выполняется отдельной командой ниже. Старый бинарник сохраняется в bin/paletica.previous. /version показывает короткий Git commit собранного кода.
+
+## Ручная сборка и запуск
+
+Для проверки без systemd:
+
+```sh
+cd "$HOME/paletica"
+go test ./...
+go vet ./...
+CGO_ENABLED=0 go build -trimpath -o bin/paletica ./cmd/paletica
+./bin/paletica publish --source resources --resources data/content
+./bin/paletica serve --listen 127.0.0.1:8092 --resources data/content
+```
+
+Если служба уже занимает 8092, запускайте проверочный процесс на другом порту через --listen. Для замены работающей сборки используйте install.sh: он пишет новый файл и затем меняет имя, поэтому не перезаписывает исполняемый файл работающего процесса.
+
+## Конфигурация и ресурсы
+
+При первом запуске копируется deploy/paletica.env в локальный paletica.env. Файл paletica.env и папки bin/, data/, dist/ исключены из Git; git pull их сохраняет. Формат — простые KEY=value без кавычек и пробелов:
+
+```text
+PALETICA_LISTEN=127.0.0.1:8092
+PALETICA_RESOURCES=data/content
+```
+
+Относительный путь ресурсов считается от папки checkout. При смене порта обновите proxy_pass в nginx. После правки env повторите bash deploy/install.sh.
+
+Если предыдущая установка с отдельным пользователем уже была выполнена, install.sh автоматически копирует прежний /etc/paletica/paletica.env и сохраняет старое хранилище, вместо создания пустого. При необходимости передайте владельца этого хранилища текущему пользователю (команда относится к прежнему стандартному пути):
+
+```sh
+sudo chown -R "$(id -un):$(id -gn)" /var/lib/paletica/content
+```
+
+При другом прежнем пути используйте фактический PALETICA_RESOURCES из env. Миграции БД отсутствуют. Каталог не удаляется. Старая созданная учётная запись, если она уже была создана, не используется новой службой; удалять её автоматически скрипт не будет.
+
+## Nginx: однократное переключение домена
+
+Скрипт копирует snippet в /etc/nginx/snippets/paletica-proxy.conf. Найдите существующий конфиг домена:
+
+```sh
+sudo grep -RlnE 'server_name[[:space:]].*paletica\.novellea\.ru' \
+  /etc/nginx/sites-enabled /etc/nginx/conf.d
+read -r -p 'Путь к nginx-конфигу Paletica: ' PALETICA_NGINX
+sudo install -d -m 0700 /var/backups/paletica
+sudo cp -L "$PALETICA_NGINX" "/var/backups/paletica/nginx-$(date +%Y%m%d-%H%M%S).conf"
+sudoedit "$PALETICA_NGINX"
+```
+
+В HTTPS server-блоке только домена paletica.novellea.ru сохраните listen, сертификаты, TLS и ACME-location. Замените прежние application-location одним включением:
+
+```nginx
+include /etc/nginx/snippets/paletica-proxy.conf;
+```
+
+Удалите старые location, которые перехватывают пути Paletica и отправляют их на NovelServer. Если server-блок общий с novellea.ru, сначала выделите Paletica в отдельный блок; маршрутизация Novellea сохраняется. Не создавайте два активных блока с одинаковыми server_name/listen.
+
+```sh
+sudo nginx -t && sudo systemctl reload nginx
+curl -fsSI https://paletica.novellea.ru/
+curl -fsSI https://paletica.novellea.ru/support
+curl -fsSI https://paletica.novellea.ru/privacy-policy
+curl -fsSI https://paletica.novellea.ru/app-ads.txt
+curl -fsS 'https://paletica.novellea.ru/v1/levels?schema=1&limit=10'
+curl -fsS https://paletica.novellea.ru/version
+```
+
+При обновлении nginx-snippet после git pull примените его проверкой nginx -t и reload. Справка Ubuntu: https://ubuntu.com/server/docs/how-to/web-services/configure-nginx/
+
+## Публикация уровней из Git
+
+Добавьте полный каталог levels.json + images/ в resources, закоммитьте и отправьте изменения, затем на сервере:
+
+```sh
+cd "$HOME/paletica"
+git pull --ff-only
+./bin/paletica validate --source resources --previous data/content
+./bin/paletica publish --source resources --resources data/content
+curl -fsS http://127.0.0.1:8092/healthz
+```
+
+Команды выполняются тем же текущим пользователем, без sudo -u. Если локальный env настроен на другую папку, укажите её в --previous/--resources. Перезапуск для публикации не нужен. Старые уровни сохраняются, новые добавляются. Подробности — CONTENT.md.
+
+## Логи и откат бинарника
+
+```sh
+sudo journalctl -u paletica -n 100 --no-pager
+sudo systemctl restart paletica
+```
+
+Откат сборки с сохранением контента:
+
+```sh
+cd "$HOME/paletica"
+test -f bin/paletica.previous
+install -m 0755 bin/paletica.previous bin/paletica.rollback
+mv -f bin/paletica.rollback bin/paletica
+sudo systemctl restart paletica
+curl -fsS http://127.0.0.1:8092/healthz
+```
+
+Архивная сборка scripts/build_release.py остаётся необязательным способом упаковки. Основной процесс развёртывания — git clone/pull и bash deploy/install.sh на сервере.

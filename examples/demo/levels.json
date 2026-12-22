@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "levels": [
+    {
+      "id": "demo_sun_01",
+      "number": 1,
+      "image": {
+        "url": "images/demo_sun_01.json"
+      },
+      "colors": [
+        {
+          "id": "s1",
+          "target": "#FFC122",
+          "pigments": [
+            "lemon",
+            "orange"
+          ],
+          "recipe": [
+            4,
+            1
+          ],
+          "regions": [
+            "sun",
+            "sun_reflection"
+          ]
+        },
+        {
+          "id": "s2",
+          "target": "#3A70C8",
+          "pigments": [
+            "violet",
+            "cerulean"
+          ],
+          "recipe": [
+            1,
+            3
+          ],
+          "regions": [
+            "sky"
+          ]
+        }
+      ]
+    }
+  ]
+}

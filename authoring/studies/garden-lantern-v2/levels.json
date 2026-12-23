@@ -1,0 +1,294 @@
+{
+  "levels": [
+    {
+      "colors": [
+        {
+          "id": "mist_light",
+          "pigments": [
+            "white",
+            "cerulean",
+            "black"
+          ],
+          "recipe": [
+            10,
+            2,
+            1
+          ],
+          "regions": [
+            "mist_light_flow_000"
+          ],
+          "target": "#87C0C8"
+        },
+        {
+          "id": "mist_main",
+          "pigments": [
+            "white",
+            "violet",
+            "phthalo_green",
+            "black"
+          ],
+          "recipe": [
+            8,
+            1,
+            1,
+            1
+          ],
+          "regions": [
+            "mist_main_flow_000"
+          ],
+          "target": "#6CA5AD"
+        },
+        {
+          "id": "mist_deep",
+          "pigments": [
+            "white",
+            "lemon",
+            "ultramarine"
+          ],
+          "recipe": [
+            9,
+            1,
+            5
+          ],
+          "regions": [
+            "mist_deep_flow_000",
+            "mist_deep_flow_001"
+          ],
+          "target": "#64A6A2"
+        },
+        {
+          "id": "mist_green",
+          "pigments": [
+            "white",
+            "lemon",
+            "ultramarine"
+          ],
+          "recipe": [
+            15,
+            1,
+            3
+          ],
+          "regions": [
+            "mist_green_flow_000",
+            "mist_green_flow_080"
+          ],
+          "target": "#8EC2AE"
+        },
+        {
+          "id": "deep_green",
+          "pigments": [
+            "orange",
+            "ultramarine",
+            "phthalo_green"
+          ],
+          "recipe": [
+            2,
+            1,
+            2
+          ],
+          "regions": [
+            "deep_green_flow_030",
+            "deep_green_flow_040",
+            "deep_green_flow_041",
+            "deep_green_flow_060",
+            "deep_green_flow_061",
+            "deep_green_flow_062",
+            "deep_green_flow_070",
+            "deep_green_flow_103",
+            "deep_green_flow_104",
+            "deep_green_flow_105",
+            "deep_green_flow_106"
+          ],
+          "target": "#277643"
+        },
+        {
+          "id": "cool_green",
+          "pigments": [
+            "yellow",
+            "phthalo_blue",
+            "cerulean"
+          ],
+          "recipe": [
+            2,
+            3,
+            3
+          ],
+          "regions": [
+            "cool_green_flow_104",
+            "cool_green_flow_105",
+            "cool_green_flow_106",
+            "cool_green_flow_107",
+            "cool_green_flow_108",
+            "cool_green_flow_109"
+          ],
+          "target": "#0B825F"
+        },
+        {
+          "id": "leaf_dark",
+          "pigments": [
+            "orange",
+            "ultramarine",
+            "phthalo_green"
+          ],
+          "recipe": [
+            6,
+            1,
+            1
+          ],
+          "regions": [
+            "leaf_dark_flow_030",
+            "leaf_dark_flow_040",
+            "leaf_dark_flow_041",
+            "leaf_dark_flow_060",
+            "leaf_dark_flow_061",
+            "leaf_dark_flow_062",
+            "leaf_dark_flow_106"
+          ],
+          "target": "#507932"
+        },
+        {
+          "id": "leaf_main",
+          "pigments": [
+            "lemon",
+            "magenta",
+            "phthalo_blue"
+          ],
+          "recipe": [
+            13,
+            1,
+            3
+          ],
+          "regions": [
+            "leaf_main_flow_030",
+            "leaf_main_flow_040",
+            "leaf_main_flow_041",
+            "leaf_main_flow_060",
+            "leaf_main_flow_061",
+            "leaf_main_flow_062",
+            "leaf_main_flow_070",
+            "leaf_main_flow_103",
+            "leaf_main_flow_104",
+            "leaf_main_flow_105",
+            "leaf_main_flow_106",
+            "leaf_main_flow_107",
+            "leaf_main_flow_108",
+            "leaf_main_flow_109",
+            "leaf_main_flow_110"
+          ],
+          "target": "#6F9348"
+        },
+        {
+          "id": "leaf_fresh",
+          "pigments": [
+            "white",
+            "yellow",
+            "ultramarine"
+          ],
+          "recipe": [
+            5,
+            5,
+            2
+          ],
+          "regions": [
+            "leaf_fresh_flow_103",
+            "leaf_fresh_flow_104",
+            "leaf_fresh_flow_105",
+            "leaf_fresh_flow_106",
+            "leaf_fresh_flow_107",
+            "leaf_fresh_flow_108",
+            "leaf_fresh_flow_109",
+            "leaf_fresh_flow_110"
+          ],
+          "target": "#8AB55C"
+        },
+        {
+          "id": "leaf_light",
+          "pigments": [
+            "white",
+            "orange",
+            "cerulean"
+          ],
+          "recipe": [
+            11,
+            4,
+            1
+          ],
+          "regions": [
+            "leaf_light_flow_103",
+            "leaf_light_flow_104",
+            "leaf_light_flow_106",
+            "leaf_light_flow_107",
+            "leaf_light_flow_108",
+            "leaf_light_flow_109",
+            "leaf_light_flow_110"
+          ],
+          "target": "#B4C36F"
+        },
+        {
+          "id": "leaf_sun",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            11,
+            4,
+            1
+          ],
+          "regions": [
+            "leaf_sun_flow_103",
+            "leaf_sun_flow_104",
+            "leaf_sun_flow_105",
+            "leaf_sun_flow_106",
+            "leaf_sun_flow_107",
+            "leaf_sun_flow_108",
+            "leaf_sun_flow_109"
+          ],
+          "target": "#DFCB74"
+        },
+        {
+          "id": "glass_light",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            14,
+            1,
+            1
+          ],
+          "regions": [
+            "glass_light_flow_050"
+          ],
+          "target": "#DFCCA8"
+        },
+        {
+          "id": "glass_shade",
+          "pigments": [
+            "white",
+            "orange",
+            "black"
+          ],
+          "recipe": [
+            14,
+            2,
+            1
+          ],
+          "regions": [
+            "glass_shade_flow_050",
+            "glass_shade_flow_051"
+          ],
+          "target": "#CEC18C"
+        }
+      ],
+      "id": "garden_lantern_005_v2",
+      "image": {
+        "url": "images/garden_lantern_005_v2.json"
+      },
+      "number": 5
+    }
+  ],
+  "schema": 1
+}

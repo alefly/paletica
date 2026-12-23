@@ -1,0 +1,238 @@
+[
+  {
+    "id": "mist_light",
+    "reference": "#87C0C8",
+    "material": "background",
+    "target": "#87C0C8",
+    "pigments": [
+      "white",
+      "cerulean",
+      "black"
+    ],
+    "recipe": [
+      10,
+      2,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1084
+  },
+  {
+    "id": "mist_main",
+    "reference": "#6CA5AD",
+    "material": "background",
+    "target": "#6CA5AD",
+    "pigments": [
+      "white",
+      "violet",
+      "phthalo_green",
+      "black"
+    ],
+    "recipe": [
+      8,
+      1,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1170
+  },
+  {
+    "id": "mist_deep",
+    "reference": "#438F91",
+    "material": "background",
+    "target": "#64A6A2",
+    "pigments": [
+      "white",
+      "lemon",
+      "ultramarine"
+    ],
+    "recipe": [
+      9,
+      1,
+      5
+    ],
+    "source": "colors_1722.csv",
+    "row": 1178
+  },
+  {
+    "id": "mist_green",
+    "reference": "#8EC2AE",
+    "material": "background",
+    "target": "#8EC2AE",
+    "pigments": [
+      "white",
+      "lemon",
+      "ultramarine"
+    ],
+    "recipe": [
+      15,
+      1,
+      3
+    ],
+    "source": "colors_1722.csv",
+    "row": 1083
+  },
+  {
+    "id": "deep_green",
+    "reference": "#277643",
+    "material": "green",
+    "target": "#277643",
+    "pigments": [
+      "orange",
+      "ultramarine",
+      "phthalo_green"
+    ],
+    "recipe": [
+      2,
+      1,
+      2
+    ],
+    "source": "colors_1722.csv",
+    "row": 1068
+  },
+  {
+    "id": "cool_green",
+    "reference": "#0B825F",
+    "material": "green",
+    "target": "#0B825F",
+    "pigments": [
+      "yellow",
+      "phthalo_blue",
+      "cerulean"
+    ],
+    "recipe": [
+      2,
+      3,
+      3
+    ],
+    "source": "colors_167.csv",
+    "row": 117
+  },
+  {
+    "id": "leaf_dark",
+    "reference": "#507932",
+    "material": "green",
+    "target": "#507932",
+    "pigments": [
+      "orange",
+      "ultramarine",
+      "phthalo_green"
+    ],
+    "recipe": [
+      6,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1061
+  },
+  {
+    "id": "leaf_main",
+    "reference": "#6F9348",
+    "material": "green",
+    "target": "#6F9348",
+    "pigments": [
+      "lemon",
+      "magenta",
+      "phthalo_blue"
+    ],
+    "recipe": [
+      13,
+      1,
+      3
+    ],
+    "source": "colors_1722.csv",
+    "row": 999
+  },
+  {
+    "id": "leaf_fresh",
+    "reference": "#8AB55C",
+    "material": "green",
+    "target": "#8AB55C",
+    "pigments": [
+      "white",
+      "yellow",
+      "ultramarine"
+    ],
+    "recipe": [
+      5,
+      5,
+      2
+    ],
+    "source": "colors_1722.csv",
+    "row": 863
+  },
+  {
+    "id": "leaf_light",
+    "reference": "#B4C36F",
+    "material": "green",
+    "target": "#B4C36F",
+    "pigments": [
+      "white",
+      "orange",
+      "cerulean"
+    ],
+    "recipe": [
+      11,
+      4,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 762
+  },
+  {
+    "id": "leaf_sun",
+    "reference": "#DFCB74",
+    "material": "green",
+    "target": "#DFCB74",
+    "pigments": [
+      "white",
+      "lemon",
+      "violet"
+    ],
+    "recipe": [
+      11,
+      4,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 595
+  },
+  {
+    "id": "glass_light",
+    "reference": "#DFCCA8",
+    "material": "glass",
+    "target": "#DFCCA8",
+    "pigments": [
+      "white",
+      "lemon",
+      "violet"
+    ],
+    "recipe": [
+      14,
+      1,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 62
+  },
+  {
+    "id": "glass_shade",
+    "reference": "#CEC18C",
+    "material": "glass",
+    "target": "#CEC18C",
+    "pigments": [
+      "white",
+      "orange",
+      "black"
+    ],
+    "recipe": [
+      14,
+      2,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 609
+  }
+]

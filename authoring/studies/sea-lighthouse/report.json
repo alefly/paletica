@@ -1,0 +1,10 @@
+{
+  "clientRendererChecked": false,
+  "connectedPatches": 1149,
+  "grid": 1254,
+  "nativeRegions": 121,
+  "shades": 12,
+  "sharedBoundaryVertices": 114491,
+  "waveDirectionGrid": 42,
+  "waveDirectionMethod": "local_structure_tensor"
+}

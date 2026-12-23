@@ -1,0 +1,329 @@
+{
+  "levels": [
+    {
+      "colors": [
+        {
+          "id": "sea_deep",
+          "pigments": [
+            "violet",
+            "ultramarine",
+            "cerulean",
+            "phthalo_green"
+          ],
+          "recipe": [
+            3,
+            4,
+            1,
+            1
+          ],
+          "regions": [
+            "sea_deep_flow_040",
+            "sea_deep_flow_041",
+            "sea_deep_flow_043",
+            "sea_deep_flow_050",
+            "sea_deep_flow_060",
+            "sea_deep_flow_066",
+            "sea_deep_flow_103",
+            "sea_deep_flow_104",
+            "sea_deep_flow_105",
+            "sea_deep_flow_106",
+            "sea_deep_flow_107",
+            "sea_deep_flow_108",
+            "sea_deep_flow_109",
+            "sea_deep_flow_110",
+            "sea_deep_flow_111"
+          ],
+          "target": "#224C8A"
+        },
+        {
+          "id": "sea_dark",
+          "pigments": [
+            "ultramarine",
+            "cerulean",
+            "phthalo_green"
+          ],
+          "recipe": [
+            6,
+            1,
+            1
+          ],
+          "regions": [
+            "sea_dark_flow_040",
+            "sea_dark_flow_041",
+            "sea_dark_flow_042",
+            "sea_dark_flow_043",
+            "sea_dark_flow_050",
+            "sea_dark_flow_060",
+            "sea_dark_flow_066",
+            "sea_dark_flow_100",
+            "sea_dark_flow_101",
+            "sea_dark_flow_102",
+            "sea_dark_flow_103",
+            "sea_dark_flow_104",
+            "sea_dark_flow_105",
+            "sea_dark_flow_106",
+            "sea_dark_flow_107",
+            "sea_dark_flow_108",
+            "sea_dark_flow_109",
+            "sea_dark_flow_110",
+            "sea_dark_flow_111",
+            "sea_dark_flow_112"
+          ],
+          "target": "#005991"
+        },
+        {
+          "id": "sea_mid",
+          "pigments": [
+            "white",
+            "phthalo_blue",
+            "phthalo_green"
+          ],
+          "recipe": [
+            2,
+            8,
+            1
+          ],
+          "regions": [
+            "sea_mid_flow_040",
+            "sea_mid_flow_041",
+            "sea_mid_flow_042",
+            "sea_mid_flow_043",
+            "sea_mid_flow_050",
+            "sea_mid_flow_060",
+            "sea_mid_flow_066",
+            "sea_mid_flow_100",
+            "sea_mid_flow_101",
+            "sea_mid_flow_102",
+            "sea_mid_flow_103",
+            "sea_mid_flow_104",
+            "sea_mid_flow_105",
+            "sea_mid_flow_106",
+            "sea_mid_flow_107",
+            "sea_mid_flow_108",
+            "sea_mid_flow_109",
+            "sea_mid_flow_110",
+            "sea_mid_flow_111",
+            "sea_mid_flow_112"
+          ],
+          "target": "#10699E"
+        },
+        {
+          "id": "sea_main",
+          "pigments": [
+            "ultramarine",
+            "cerulean",
+            "phthalo_green"
+          ],
+          "recipe": [
+            2,
+            9,
+            1
+          ],
+          "regions": [
+            "sea_main_flow_050",
+            "sea_main_flow_060",
+            "sea_main_flow_066",
+            "sea_main_flow_100",
+            "sea_main_flow_101",
+            "sea_main_flow_102",
+            "sea_main_flow_103",
+            "sea_main_flow_104",
+            "sea_main_flow_105",
+            "sea_main_flow_106",
+            "sea_main_flow_107",
+            "sea_main_flow_108",
+            "sea_main_flow_109",
+            "sea_main_flow_110",
+            "sea_main_flow_111",
+            "sea_main_flow_112"
+          ],
+          "target": "#0689AE"
+        },
+        {
+          "id": "sea_teal",
+          "pigments": [
+            "white",
+            "cerulean",
+            "phthalo_green"
+          ],
+          "recipe": [
+            2,
+            12,
+            1
+          ],
+          "regions": [
+            "sea_teal_flow_100",
+            "sea_teal_flow_101",
+            "sea_teal_flow_102",
+            "sea_teal_flow_103",
+            "sea_teal_flow_104",
+            "sea_teal_flow_105",
+            "sea_teal_flow_106",
+            "sea_teal_flow_107",
+            "sea_teal_flow_108",
+            "sea_teal_flow_109",
+            "sea_teal_flow_110",
+            "sea_teal_flow_111",
+            "sea_teal_flow_112"
+          ],
+          "target": "#21A7BC"
+        },
+        {
+          "id": "foam_blue",
+          "pigments": [
+            "white",
+            "violet",
+            "phthalo_green"
+          ],
+          "recipe": [
+            17,
+            1,
+            1
+          ],
+          "regions": [
+            "foam_blue_flow_105",
+            "foam_blue_flow_106",
+            "foam_blue_flow_107",
+            "foam_blue_flow_108"
+          ],
+          "target": "#89C8D0"
+        },
+        {
+          "id": "foam_mint",
+          "pigments": [
+            "white",
+            "lemon",
+            "ultramarine"
+          ],
+          "recipe": [
+            16,
+            1,
+            2
+          ],
+          "regions": [
+            "foam_mint_flow_102",
+            "foam_mint_flow_105",
+            "foam_mint_flow_106",
+            "foam_mint_flow_107",
+            "foam_mint_flow_108"
+          ],
+          "target": "#A0CDAF"
+        },
+        {
+          "id": "foam_shadow",
+          "pigments": [
+            "white",
+            "lemon",
+            "ultramarine"
+          ],
+          "recipe": [
+            12,
+            1,
+            5
+          ],
+          "regions": [
+            "foam_shadow_flow_020",
+            "foam_shadow_flow_021",
+            "foam_shadow_flow_022",
+            "foam_shadow_flow_023",
+            "foam_shadow_flow_044",
+            "foam_shadow_flow_045",
+            "foam_shadow_flow_050",
+            "foam_shadow_flow_060",
+            "foam_shadow_flow_066",
+            "foam_shadow_flow_100",
+            "foam_shadow_flow_104",
+            "foam_shadow_flow_105",
+            "foam_shadow_flow_106",
+            "foam_shadow_flow_107",
+            "foam_shadow_flow_108",
+            "foam_shadow_flow_109",
+            "foam_shadow_flow_110",
+            "foam_shadow_flow_111",
+            "foam_shadow_flow_112"
+          ],
+          "target": "#70AEA9"
+        },
+        {
+          "id": "wall_cream",
+          "pigments": [
+            "white",
+            "lemon",
+            "violet"
+          ],
+          "recipe": [
+            14,
+            1,
+            1
+          ],
+          "regions": [
+            "wall_cream_flow_021",
+            "wall_cream_flow_022",
+            "wall_cream_flow_023",
+            "wall_cream_flow_044",
+            "wall_cream_flow_045"
+          ],
+          "target": "#DFCCA8"
+        },
+        {
+          "id": "roof_light",
+          "pigments": [
+            "yellow",
+            "magenta",
+            "violet"
+          ],
+          "recipe": [
+            11,
+            3,
+            2
+          ],
+          "regions": [
+            "roof_light_flow_030"
+          ],
+          "target": "#CF653C"
+        },
+        {
+          "id": "roof_red",
+          "pigments": [
+            "lemon",
+            "red",
+            "violet"
+          ],
+          "recipe": [
+            1,
+            2,
+            1
+          ],
+          "regions": [
+            "roof_red_flow_030"
+          ],
+          "target": "#B5442F"
+        },
+        {
+          "id": "roof_shadow",
+          "pigments": [
+            "orange",
+            "magenta",
+            "violet"
+          ],
+          "recipe": [
+            1,
+            1,
+            2
+          ],
+          "regions": [
+            "roof_shadow_flow_030",
+            "roof_shadow_flow_031"
+          ],
+          "target": "#883744"
+        }
+      ],
+      "id": "sea_lighthouse_006",
+      "image": {
+        "url": "images/sea_lighthouse_006.json"
+      },
+      "number": 6
+    }
+  ],
+  "schema": 1
+}

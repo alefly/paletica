@@ -1,0 +1,238 @@
+[
+  {
+    "id": "sea_deep",
+    "reference": "#224C8A",
+    "material": "sea",
+    "target": "#224C8A",
+    "pigments": [
+      "violet",
+      "ultramarine",
+      "cerulean",
+      "phthalo_green"
+    ],
+    "recipe": [
+      3,
+      4,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1433
+  },
+  {
+    "id": "sea_dark",
+    "reference": "#005991",
+    "material": "sea",
+    "target": "#005991",
+    "pigments": [
+      "ultramarine",
+      "cerulean",
+      "phthalo_green"
+    ],
+    "recipe": [
+      6,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1422
+  },
+  {
+    "id": "sea_mid",
+    "reference": "#10699E",
+    "material": "sea",
+    "target": "#10699E",
+    "pigments": [
+      "white",
+      "phthalo_blue",
+      "phthalo_green"
+    ],
+    "recipe": [
+      2,
+      8,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1400
+  },
+  {
+    "id": "sea_main",
+    "reference": "#0689AE",
+    "material": "sea",
+    "target": "#0689AE",
+    "pigments": [
+      "ultramarine",
+      "cerulean",
+      "phthalo_green"
+    ],
+    "recipe": [
+      2,
+      9,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1336
+  },
+  {
+    "id": "sea_teal",
+    "reference": "#21A7BC",
+    "material": "sea",
+    "target": "#21A7BC",
+    "pigments": [
+      "white",
+      "cerulean",
+      "phthalo_green"
+    ],
+    "recipe": [
+      2,
+      12,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1183
+  },
+  {
+    "id": "sea_light",
+    "reference": "#61BBC9",
+    "material": "sea",
+    "target": "#61BBC9",
+    "pigments": [
+      "white",
+      "ultramarine",
+      "phthalo_green"
+    ],
+    "recipe": [
+      11,
+      2,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1108
+  },
+  {
+    "id": "foam_blue",
+    "reference": "#89C8D0",
+    "material": "foam",
+    "target": "#89C8D0",
+    "pigments": [
+      "white",
+      "violet",
+      "phthalo_green"
+    ],
+    "recipe": [
+      17,
+      1,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 1076
+  },
+  {
+    "id": "foam_mint",
+    "reference": "#A0CDAF",
+    "material": "foam",
+    "target": "#A0CDAF",
+    "pigments": [
+      "white",
+      "lemon",
+      "ultramarine"
+    ],
+    "recipe": [
+      16,
+      1,
+      2
+    ],
+    "source": "colors_1722.csv",
+    "row": 724
+  },
+  {
+    "id": "foam_shadow",
+    "reference": "#70AEA9",
+    "material": "foam",
+    "target": "#70AEA9",
+    "pigments": [
+      "white",
+      "lemon",
+      "ultramarine"
+    ],
+    "recipe": [
+      12,
+      1,
+      5
+    ],
+    "source": "colors_1722.csv",
+    "row": 1143
+  },
+  {
+    "id": "wall_cream",
+    "reference": "#DFCCA8",
+    "material": "wall",
+    "target": "#DFCCA8",
+    "pigments": [
+      "white",
+      "lemon",
+      "violet"
+    ],
+    "recipe": [
+      14,
+      1,
+      1
+    ],
+    "source": "colors_167.csv",
+    "row": 62
+  },
+  {
+    "id": "roof_light",
+    "reference": "#CF653C",
+    "material": "roof",
+    "target": "#CF653C",
+    "pigments": [
+      "yellow",
+      "magenta",
+      "violet"
+    ],
+    "recipe": [
+      11,
+      3,
+      2
+    ],
+    "source": "colors_1722.csv",
+    "row": 547
+  },
+  {
+    "id": "roof_red",
+    "reference": "#B5442F",
+    "material": "roof",
+    "target": "#B5442F",
+    "pigments": [
+      "lemon",
+      "red",
+      "violet"
+    ],
+    "recipe": [
+      1,
+      2,
+      1
+    ],
+    "source": "colors_1722.csv",
+    "row": 309
+  },
+  {
+    "id": "roof_shadow",
+    "reference": "#883744",
+    "material": "roof",
+    "target": "#883744",
+    "pigments": [
+      "orange",
+      "magenta",
+      "violet"
+    ],
+    "recipe": [
+      1,
+      1,
+      2
+    ],
+    "source": "colors_1722.csv",
+    "row": 405
+  }
+]

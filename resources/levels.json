@@ -679,6 +679,420 @@
         "url": "images/quiet_pond_003_v2.json"
       },
       "number": 3
+    },
+    {
+      "colors": [
+        {
+          "id": "wall_light",
+          "pigments": [
+            "lemon",
+            "magenta",
+            "violet"
+          ],
+          "recipe": [
+            10,
+            2,
+            1
+          ],
+          "regions": [
+            "wall_light_flow_000"
+          ],
+          "target": "#E07C41"
+        },
+        {
+          "id": "wall_main",
+          "pigments": [
+            "lemon",
+            "red",
+            "violet"
+          ],
+          "recipe": [
+            2,
+            2,
+            1
+          ],
+          "regions": [
+            "wall_main_flow_000"
+          ],
+          "target": "#C35231"
+        },
+        {
+          "id": "wall_warm",
+          "pigments": [
+            "orange",
+            "red",
+            "violet"
+          ],
+          "recipe": [
+            2,
+            1,
+            1
+          ],
+          "regions": [
+            "wall_warm_flow_000"
+          ],
+          "target": "#AE482B"
+        },
+        {
+          "id": "cast_shadow",
+          "pigments": [
+            "lemon",
+            "red",
+            "magenta",
+            "ultramarine"
+          ],
+          "recipe": [
+            1,
+            1,
+            5,
+            1
+          ],
+          "regions": [
+            "cast_shadow_flow_110",
+            "cast_shadow_flow_111",
+            "cast_shadow_flow_112",
+            "cast_shadow_flow_113",
+            "cast_shadow_flow_114",
+            "cast_shadow_flow_115",
+            "cast_shadow_flow_116",
+            "cast_shadow_flow_117",
+            "cast_shadow_flow_118",
+            "cast_shadow_flow_119",
+            "cast_shadow_flow_120",
+            "cast_shadow_flow_121",
+            "cast_shadow_flow_122",
+            "cast_shadow_flow_123",
+            "cast_shadow_flow_124",
+            "cast_shadow_flow_125",
+            "cast_shadow_flow_126",
+            "cast_shadow_flow_127",
+            "cast_shadow_flow_128",
+            "cast_shadow_flow_129",
+            "cast_shadow_flow_130",
+            "cast_shadow_flow_131",
+            "cast_shadow_flow_132",
+            "cast_shadow_flow_133",
+            "cast_shadow_flow_134",
+            "cast_shadow_flow_135",
+            "cast_shadow_flow_136",
+            "cast_shadow_flow_155"
+          ],
+          "target": "#863547"
+        },
+        {
+          "id": "iris_deep",
+          "pigments": [
+            "white",
+            "magenta",
+            "phthalo_blue",
+            "cerulean"
+          ],
+          "recipe": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "regions": [
+            "iris_deep_flow_020",
+            "iris_deep_flow_021",
+            "iris_deep_flow_024",
+            "iris_deep_flow_025",
+            "iris_deep_flow_026",
+            "iris_deep_flow_027",
+            "iris_deep_flow_028",
+            "iris_deep_flow_032",
+            "iris_deep_flow_033",
+            "iris_deep_flow_035",
+            "iris_deep_flow_039",
+            "iris_deep_flow_040",
+            "iris_deep_flow_042",
+            "iris_deep_flow_043",
+            "iris_deep_flow_090"
+          ],
+          "target": "#4C3F8A"
+        },
+        {
+          "id": "iris_blue",
+          "pigments": [
+            "white",
+            "magenta",
+            "phthalo_blue"
+          ],
+          "recipe": [
+            1,
+            1,
+            2
+          ],
+          "regions": [
+            "iris_blue_flow_020",
+            "iris_blue_flow_021",
+            "iris_blue_flow_022",
+            "iris_blue_flow_023",
+            "iris_blue_flow_024",
+            "iris_blue_flow_025",
+            "iris_blue_flow_026",
+            "iris_blue_flow_027",
+            "iris_blue_flow_028",
+            "iris_blue_flow_029",
+            "iris_blue_flow_032",
+            "iris_blue_flow_033",
+            "iris_blue_flow_034",
+            "iris_blue_flow_035",
+            "iris_blue_flow_036",
+            "iris_blue_flow_037",
+            "iris_blue_flow_038",
+            "iris_blue_flow_039",
+            "iris_blue_flow_040",
+            "iris_blue_flow_042",
+            "iris_blue_flow_043"
+          ],
+          "target": "#474C9C"
+        },
+        {
+          "id": "iris_main",
+          "pigments": [
+            "white",
+            "violet",
+            "cerulean"
+          ],
+          "recipe": [
+            2,
+            3,
+            2
+          ],
+          "regions": [
+            "iris_main_flow_020",
+            "iris_main_flow_021",
+            "iris_main_flow_022",
+            "iris_main_flow_023",
+            "iris_main_flow_024",
+            "iris_main_flow_026",
+            "iris_main_flow_027",
+            "iris_main_flow_028",
+            "iris_main_flow_029",
+            "iris_main_flow_030",
+            "iris_main_flow_031",
+            "iris_main_flow_032",
+            "iris_main_flow_033",
+            "iris_main_flow_035",
+            "iris_main_flow_036",
+            "iris_main_flow_037",
+            "iris_main_flow_038",
+            "iris_main_flow_039",
+            "iris_main_flow_040",
+            "iris_main_flow_042",
+            "iris_main_flow_043",
+            "iris_main_flow_090"
+          ],
+          "target": "#606FC7"
+        },
+        {
+          "id": "iris_lilac",
+          "pigments": [
+            "white",
+            "magenta",
+            "phthalo_green"
+          ],
+          "recipe": [
+            14,
+            2,
+            1
+          ],
+          "regions": [
+            "iris_lilac_flow_021",
+            "iris_lilac_flow_022",
+            "iris_lilac_flow_023",
+            "iris_lilac_flow_028",
+            "iris_lilac_flow_029",
+            "iris_lilac_flow_030",
+            "iris_lilac_flow_031",
+            "iris_lilac_flow_032",
+            "iris_lilac_flow_033",
+            "iris_lilac_flow_034",
+            "iris_lilac_flow_036",
+            "iris_lilac_flow_037",
+            "iris_lilac_flow_038",
+            "iris_lilac_flow_040"
+          ],
+          "target": "#9A92BE"
+        },
+        {
+          "id": "iris_light",
+          "pigments": [
+            "white",
+            "magenta",
+            "cerulean"
+          ],
+          "recipe": [
+            17,
+            1,
+            1
+          ],
+          "regions": [
+            "iris_light_flow_021",
+            "iris_light_flow_022",
+            "iris_light_flow_023",
+            "iris_light_flow_029",
+            "iris_light_flow_030",
+            "iris_light_flow_031",
+            "iris_light_flow_037",
+            "iris_light_flow_038"
+          ],
+          "target": "#C5AEDD"
+        },
+        {
+          "id": "leaf_dark",
+          "pigments": [
+            "orange",
+            "ultramarine",
+            "phthalo_green"
+          ],
+          "recipe": [
+            2,
+            1,
+            2
+          ],
+          "regions": [
+            "leaf_dark_flow_200",
+            "leaf_dark_flow_201",
+            "leaf_dark_flow_202",
+            "leaf_dark_flow_203",
+            "leaf_dark_flow_205",
+            "leaf_dark_flow_206",
+            "leaf_dark_flow_207",
+            "leaf_dark_flow_210",
+            "leaf_dark_flow_211",
+            "leaf_dark_flow_212",
+            "leaf_dark_flow_215",
+            "leaf_dark_flow_216",
+            "leaf_dark_flow_217",
+            "leaf_dark_flow_218",
+            "leaf_dark_flow_220",
+            "leaf_dark_flow_221",
+            "leaf_dark_flow_222",
+            "leaf_dark_flow_223",
+            "leaf_dark_flow_226",
+            "leaf_dark_flow_227",
+            "leaf_dark_flow_230",
+            "leaf_dark_flow_231",
+            "leaf_dark_flow_232",
+            "leaf_dark_flow_236",
+            "leaf_dark_flow_237",
+            "leaf_dark_flow_240",
+            "leaf_dark_flow_241",
+            "leaf_dark_flow_242",
+            "leaf_dark_flow_243"
+          ],
+          "target": "#277643"
+        },
+        {
+          "id": "leaf_main",
+          "pigments": [
+            "orange",
+            "phthalo_blue",
+            "cerulean"
+          ],
+          "recipe": [
+            5,
+            1,
+            2
+          ],
+          "regions": [
+            "leaf_main_flow_200",
+            "leaf_main_flow_201",
+            "leaf_main_flow_202",
+            "leaf_main_flow_203",
+            "leaf_main_flow_205",
+            "leaf_main_flow_206",
+            "leaf_main_flow_207",
+            "leaf_main_flow_210",
+            "leaf_main_flow_211",
+            "leaf_main_flow_212",
+            "leaf_main_flow_215",
+            "leaf_main_flow_216",
+            "leaf_main_flow_218",
+            "leaf_main_flow_220",
+            "leaf_main_flow_221",
+            "leaf_main_flow_222",
+            "leaf_main_flow_223",
+            "leaf_main_flow_225",
+            "leaf_main_flow_226",
+            "leaf_main_flow_230",
+            "leaf_main_flow_231",
+            "leaf_main_flow_232",
+            "leaf_main_flow_236",
+            "leaf_main_flow_237",
+            "leaf_main_flow_240",
+            "leaf_main_flow_241"
+          ],
+          "target": "#517E39"
+        },
+        {
+          "id": "leaf_light",
+          "pigments": [
+            "white",
+            "yellow",
+            "ultramarine"
+          ],
+          "recipe": [
+            5,
+            5,
+            2
+          ],
+          "regions": [
+            "leaf_light_flow_200",
+            "leaf_light_flow_203",
+            "leaf_light_flow_205",
+            "leaf_light_flow_215",
+            "leaf_light_flow_216",
+            "leaf_light_flow_218",
+            "leaf_light_flow_220",
+            "leaf_light_flow_221",
+            "leaf_light_flow_225",
+            "leaf_light_flow_230",
+            "leaf_light_flow_235",
+            "leaf_light_flow_236",
+            "leaf_light_flow_240"
+          ],
+          "target": "#8AB55C"
+        },
+        {
+          "id": "beard_gold",
+          "pigments": [
+            "white",
+            "lemon",
+            "orange",
+            "violet"
+          ],
+          "recipe": [
+            5,
+            4,
+            2,
+            1
+          ],
+          "regions": [
+            "beard_gold_flow_300",
+            "beard_gold_flow_301",
+            "beard_gold_flow_305",
+            "beard_gold_flow_306",
+            "beard_gold_flow_312",
+            "beard_gold_flow_318",
+            "beard_gold_flow_319",
+            "beard_gold_flow_326",
+            "beard_gold_flow_329",
+            "beard_gold_flow_330",
+            "beard_gold_flow_331",
+            "beard_gold_flow_338"
+          ],
+          "target": "#DCB150"
+        }
+      ],
+      "id": "terracotta_iris_004_v2",
+      "image": {
+        "url": "images/terracotta_iris_004_v2.json"
+      },
+      "number": 4
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "clientRendererChecked": false,
+  "connectedPatches": 1416,
+  "grid": 1254,
+  "nativeRegions": 191,
+  "petalValueNormalization": {
+    "sourceHighL": 59.649910120368,
+    "sourceLowL": 19.54400964180721,
+    "targetHighL": 74.4214396339547,
+    "targetLowL": 31.638182677960323
+  },
+  "shades": 13,
+  "sharedBoundaryVertices": 57868
+}

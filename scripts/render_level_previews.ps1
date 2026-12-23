@@ -1,4 +1,5 @@
 param([switch]$Audit, [string]$Source, [string]$LevelId, [string]$OutputDirectory)
+$ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 $root=Split-Path $PSScriptRoot -Parent
 if(-not $Source){$Source=Join-Path $root 'resources'}
@@ -42,6 +43,7 @@ foreach($level in $manifest.levels) {
  }
  $g.Dispose();$all+=@{number=$level.number;id=$level.id;bitmap=$bitmap}
 }
+if($all.Count -eq 0){throw 'No levels selected for rendering'}
 if(-not $LevelId -and $all.Count -ge 5){
 $sheet=[Drawing.Bitmap]::new(1500,1600);$g=[Drawing.Graphics]::FromImage($sheet);$g.Clear([Drawing.ColorTranslator]::FromHtml('#F1EEE8'))
 $font=[Drawing.Font]::new('Arial',22);$brush=[Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#273842'))

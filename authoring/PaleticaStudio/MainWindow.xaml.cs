@@ -66,7 +66,7 @@ public partial class MainWindow : Window
     void Error(Exception e){StatusText.Text=e.Message;MessageBox.Show(this,e.Message,"Paletica Studio",MessageBoxButton.OK,MessageBoxImage.Warning);}
     void SetBusy(bool value)
     {
-        busy=value;foreach(var control in new Control[]{OpenImageButton,OpenProjectButton,SaveProjectButton,GitButton,GenerateButton,CropButton,ImportCsvButton,InspectorTabs,NumberBox,IdBox,CountSlider,NoiseSlider,SmoothSlider,ToleranceSlider,ResolutionBox,AutoDirectionBox})control.IsEnabled=!value;
+        busy=value;foreach(var control in new Control[]{OpenImageButton,OpenProjectButton,SaveProjectButton,GitButton,PublishButton,GenerateButton,CropButton,ImportCsvButton,InspectorTabs,NumberBox,IdBox,CountSlider,NoiseSlider,SmoothSlider,ToleranceSlider,ResolutionBox,AutoDirectionBox})control.IsEnabled=!value;
         CropCanvas.IsEnabled=!value;ResultCanvas.IsEnabled=!value;CancelButton.Visibility=value?Visibility.Visible:Visibility.Collapsed;RefreshStatus();
     }
     async Task<bool> Operation(Func<CancellationToken,Task> action)
@@ -91,14 +91,14 @@ public partial class MainWindow : Window
     }
     void RefreshStatus()
     {
-        if(!ready)return;UndoButton.IsEnabled=undo.Count>0&&!busy;LockBox.IsEnabled=PaletteList.SelectedItem!=null&&!busy;SaveProjectButton.IsEnabled=source!=null&&!busy;CropButton.IsEnabled=source!=null&&!busy;GenerateButton.IsEnabled=source!=null&&!busy;ExportButton.IsEnabled=false;EditColourButton.IsEnabled=PaletteList.SelectedItem!=null&&!busy;MergeButton.IsEnabled=draft?.Palette.Count>2&&PaletteList.SelectedIndex>=0&&MergeBox.SelectedIndex>=0&&!busy;ApplyPatchButton.IsEnabled=selectedPixels.Length>0&&!busy;
+        if(!ready)return;UndoButton.IsEnabled=undo.Count>0&&!busy;LockBox.IsEnabled=PaletteList.SelectedItem!=null&&!busy;SaveProjectButton.IsEnabled=source!=null&&!busy;CropButton.IsEnabled=source!=null&&!busy;GenerateButton.IsEnabled=source!=null&&!busy;ExportButton.IsEnabled=false;PublishButton.IsEnabled=false;EditColourButton.IsEnabled=PaletteList.SelectedItem!=null&&!busy;MergeButton.IsEnabled=draft?.Palette.Count>2&&PaletteList.SelectedIndex>=0&&MergeBox.SelectedIndex>=0&&!busy;ApplyPatchButton.IsEnabled=selectedPixels.Length>0&&!busy;
         if(busy){StatusText.Text="Расчёт… Изображение обрабатывается на этом компьютере.";return;}
         if(source==null){StatusText.Text="Офлайн · изображения остаются на компьютере";return;}
         if(draft==null){StatusText.Text="Выберите квадратный кадр и нажмите «Подобрать схему».";return;}
         if(needsGenerate){StatusText.Text="Кадр или настройки изменены — нужен новый расчёт.";return;}
         try
         {
-            var issues=Storage.Validate(draft,ReadOptions(),catalog);ExportButton.IsEnabled=issues.Count==0;
+            var issues=Storage.Validate(draft,ReadOptions(),catalog);ExportButton.IsEnabled=issues.Count==0;PublishButton.IsEnabled=issues.Count==0;
             if(issues.Count>0)StatusText.Text=issues[0];else StatusText.Text=$"Можно экспортировать · {draft.Palette.Count} оттенков · {draft.Regions.Count} областей · рецепты из таблиц";
         }
         catch(Exception e){StatusText.Text=e.Message;}

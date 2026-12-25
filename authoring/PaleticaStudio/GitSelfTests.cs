@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Text.Json.Nodes;
 using PaleticaStudio.Core;
 namespace PaleticaStudio;
@@ -34,6 +34,21 @@ static class GitSelfTests
         var interrupted=await Load();await interrupted.PrepareArchive(options.Id,false,CancellationToken.None);
         await Git(interrupted.Folder,["add","--","resources/levels.json"]);await Git(interrupted.Folder,["-c","user.name=Studio Test","-c","user.email=studio@example.invalid","commit","-m",interrupted.Summary]);
         string recoveryCommit=(await Git(interrupted.Folder,["rev-parse","HEAD"])).Trim();Check(await Send(interrupted)==recoveryCommit,"Git interruption after commit recovers without duplicate commit");
+        var preferences=new GitPreferences{Remote=bare};var oneClick=new GitPublication(preferences,Path.Combine(root,"one-click"));
+        var configured=await oneClick.Load(CancellationToken.None);
+        await Git(configured.Folder,["config","user.name","Existing Console Identity"]);await Git(configured.Folder,["config","user.email","console@example.invalid"]);
+        var third=options.Copy();third.Id="one_click_003";third.Number=3;var thirdBytes=Storage.Bundle(draft,third,catalog);var thirdExport=new GitExport(thirdBytes.Manifest,thirdBytes.Drawing);
+        var sent=await oneClick.Publish(thirdExport,CancellationToken.None);Check(!sent.AlreadyDone&&sent.Commit.Length==40,"one-click publication loads prepares commits and pushes");
+        var actual=await Load();var same=actual.LevelData(third.Id);Check(same["id"]!.GetValue<string>()==third.Id&&same["number"]!.GetValue<int>()==third.Number&&same["image"]!["url"]!.GetValue<string>()=="images/"+third.Id+".json","one-click publication preserves editor id number and filename");
+        Check((await Git(bare,["log","-1","--format=%an <%ae>","main"])).Trim()=="Existing Console Identity <console@example.invalid>","one-click publication reuses configured Git identity");
+        string before=(await Git(bare,["rev-parse","main"])).Trim();var duplicate=await oneClick.Publish(thirdExport,CancellationToken.None);Check(duplicate.AlreadyDone&&(await Git(bare,["rev-parse","main"])).Trim()==before,"one-click repeated publication creates no duplicate commit");
+        var conflict=third.Copy();conflict.Number=4;var conflictBytes=Storage.Bundle(draft,conflict,catalog);await Reject(async()=>{await oneClick.Publish(new(conflictBytes.Manifest,conflictBytes.Drawing),CancellationToken.None);},"one-click publication does not overwrite an existing id");
+        var badNumber=third.Copy();badNumber.Id="keep_this_id";badNumber.Number=1;var badBytes=Storage.Bundle(draft,badNumber,catalog);await Reject(async()=>{await oneClick.Publish(new(badBytes.Manifest,badBytes.Drawing),CancellationToken.None);},"one-click publication does not silently change occupied editor number");
+        await oneClick.Archive(third.Id,true,CancellationToken.None);actual=await Load();Check(actual.Levels.Single(l=>l.Id==third.Id).Archived,"one-click archive commits and pushes without another step");
+        await oneClick.Archive(third.Id,false,CancellationToken.None);actual=await Load();Check(!actual.Levels.Single(l=>l.Id==third.Id).Archived&&actual.LevelData(third.Id).ToJsonString()==same.ToJsonString(),"one-click restore keeps original level data");
+        var fourth=third.Copy();fourth.Id="one_click_004";fourth.Number=4;var fourthBytes=Storage.Bundle(draft,fourth,catalog);var fourthExport=new GitExport(fourthBytes.Manifest,fourthBytes.Drawing);
+        var interruptedClick=new GitPublication(new GitPreferences{Remote=bare,Author="Studio Test",Email="studio@example.invalid"},Path.Combine(root,"one-click-retry"));
+        File.WriteAllText(hook,"#!/bin/sh\nexit 1\n",new UTF8Encoding(false));await Reject(async()=>{await interruptedClick.Publish(fourthExport,CancellationToken.None);},"one-click failed push can be retried with the same button");string preparedCommit=interruptedClick.Session!.Commit;File.Delete(hook);var clickRetry=await interruptedClick.Publish(fourthExport,CancellationToken.None);Check(preparedCommit.Length==40&&clickRetry.Commit==preparedCommit,"one-click retry reuses previously created commit");
         File.WriteAllText(Path.Combine(output,"git-test-origin.txt"),bare);
     }
     static async Task<string> Git(string directory,string[] args)

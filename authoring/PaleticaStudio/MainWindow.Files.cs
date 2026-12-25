@@ -60,6 +60,21 @@ public partial class MainWindow
             SourceInfo.Text=$"{sourceName}\n{source.PixelWidth} × {source.PixelHeight} px";CatalogInfo.Text=$"{catalog.Rows.Count} подтверждённых рецептов.";RefreshAll();if(draft!=null)ShowResult("result");else ShowCrop();ProgressText.Text="Проект открыт. Можно продолжать правки.";
         });
     }
+    GitPublication? publication;
+    string publicationSettings="";
+    async void Publish_Click(object sender,RoutedEventArgs e)
+    {
+        if(busy||draft==null||needsGenerate)return;
+        GitExport export;
+        try{var b=Storage.Bundle(draft,ReadOptions(),catalog);export=new(b.Manifest,b.Drawing);}catch(Exception ex){Error(ex);return;}
+        var preferences=GitPreferences.Load();string settings=JsonSerializer.Serialize(preferences,Storage.Json);
+        if(publication==null||publicationSettings!=settings){publication=new(preferences);publicationSettings=settings;}
+        GitPublishResult? result=null;CancelButton.Content="Остановить публикацию";
+        var progress=new Progress<(double,string)>(v=>{Progress.Value=v.Item1;ProgressText.Text=v.Item2;});
+        bool ok=await Operation(async token=>{result=await publication.Publish(export,token,progress);});
+        CancelButton.Content="Остановить расчёт";
+        if(ok&&result!=null){Progress.Value=1;ProgressText.Text=result.Message;StatusText.Text=result.Message;}
+    }
     void Git_Click(object sender,RoutedEventArgs e)
     {
         if(busy)return;GitExport? export=null;
@@ -70,7 +85,7 @@ public partial class MainWindow
     {
         if(draft==null||busy||needsGenerate)return;
         var menu=new ContextMenu{Placement=System.Windows.Controls.Primitives.PlacementMode.Bottom,HorizontalOffset=-120};var zip=new MenuItem{Header="ZIP: levels.json + images/…"};var folder=new MenuItem{Header="В новую папку…"};
-        zip.Click+=(_,_)=>Export(false);folder.Click+=(_,_)=>Export(true);menu.Items.Add(zip);menu.Items.Add(folder);var git=new MenuItem{Header="В Git (main)…"};git.Click+=(_,_)=>Git_Click(this,new());menu.Items.Add(git);menu.PlacementTarget=ExportButton;menu.IsOpen=true;
+        zip.Click+=(_,_)=>Export(false);folder.Click+=(_,_)=>Export(true);menu.Items.Add(zip);menu.Items.Add(folder);var git=new MenuItem{Header="Опубликовать"};git.Click+=(_,_)=>Publish_Click(this,new());menu.Items.Add(git);menu.PlacementTarget=ExportButton;menu.IsOpen=true;
     }
     void Export(bool folder)
     {
@@ -88,7 +103,7 @@ public partial class MainWindow
                 var dialog=new SaveFileDialog{Title="Экспорт уровня Paletica",Filter="Комплект уровня ZIP|*.zip",FileName=options.Id+".zip",DefaultExt=".zip",AddExtension=true};if(dialog.ShowDialog(this)!=true)return;
                 path=dialog.FileName;Storage.ExportZip(path,draft,options,catalog);
             }
-            StatusText.Text="Уровень экспортирован: "+path;MessageBox.Show(this,"Комплект сохранён:\n"+path+"\n\nВ нём один новый уровень. Добавьте его в общий каталог, сохранив прежние уровни, и выполните серверную проверку. Автоматической публикации из редактора нет.","Экспорт завершён",MessageBoxButton.OK,MessageBoxImage.Information);
+            StatusText.Text="Уровень экспортирован: "+path;MessageBox.Show(this,"Комплект сохранён:\n"+path+"\n\nВ нём один новый уровень. Добавьте его в общий каталог, сохранив прежние уровни, и выполните серверную проверку. Для прямой публикации можно использовать кнопку «Опубликовать» в основном окне.","Экспорт завершён",MessageBoxButton.OK,MessageBoxImage.Information);
         }
         catch(Exception ex){Error(ex);}
     }

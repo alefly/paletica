@@ -11,11 +11,12 @@
      <StackPanel><TextBlock Text="Paletica Studio" FontSize="21" FontWeight="SemiBold"/><TextBlock Text="МАСТЕРСКАЯ УРОВНЕЙ" FontSize="9" Foreground="{StaticResource Muted}"/></StackPanel>
     </StackPanel>
     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Right">
-     <Button x:Name="OpenImageButton" Content="Открыть изображение" Click="OpenImage_Click"/>
-     <Button x:Name="OpenProjectButton" Content="Открыть проект" Click="OpenProject_Click"/>
-     <Button x:Name="SaveProjectButton" Content="Сохранить проект" Click="SaveProject_Click"/>
-     <Button x:Name="GitButton" Content="Git…" Click="Git_Click"/>
-     <Button x:Name="ExportButton" Content="Экспорт уровня…" Style="{StaticResource Primary}" Click="Export_Click"/>
+     <Button x:Name="OpenImageButton" Content="Изображение…" ToolTip="Открыть изображение" Click="OpenImage_Click"/>
+     <Button x:Name="OpenProjectButton" Content="Проект…" ToolTip="Открыть проект" Click="OpenProject_Click"/>
+     <Button x:Name="SaveProjectButton" Content="Сохранить" ToolTip="Сохранить проект" Click="SaveProject_Click"/>
+     <Button x:Name="GitButton" Content="Уровни…" Click="Git_Click"/>
+     <Button x:Name="PublishButton" Content="Опубликовать" Style="{StaticResource Primary}" Click="Publish_Click"/>
+     <Button x:Name="ExportButton" Content="Файл…" ToolTip="Экспорт ZIP или папки" Click="Export_Click"/>
     </StackPanel>
    </DockPanel>
   </Border>

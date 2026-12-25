@@ -10,6 +10,7 @@ public sealed record GitLevel(string Id,int Number,bool Archived,int Colours,str
     public string Detail=>$"{Colours} оттенков"+(Archived?" · в архиве":" · активный");
 }
 public sealed record GitExport(byte[] Manifest,byte[] Drawing);
+public sealed class GitMainChangedException() : InvalidOperationException("Каталог обновился. Загружаем актуальную версию перед публикацией.");
 
 // Each session owns a fresh clone. No user's checkout or unrelated changes are staged.
 public sealed class GitContentSession
@@ -106,7 +107,7 @@ public sealed class GitContentSession
         if(string.IsNullOrWhiteSpace(author)||string.IsNullOrWhiteSpace(email)||author.Any(char.IsControl)||email.Any(char.IsControl))throw new FormatException("Укажите имя и email автора коммита.");
         string remoteState=await Git(["ls-remote","origin","refs/heads/main"],token);string head=remoteState.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()??"";
         if(committed.Length>0&&head==committed)return committed;
-        if(head!=baseCommit)throw new InvalidOperationException("Ветка main изменилась после загрузки. Обновите сеанс и подготовьте экспорт заново. Force push не используется.");
+        if(head!=baseCommit)throw new GitMainChangedException();
         if(committed.Length==0)
         {
             string local=(await Git(["rev-parse","HEAD"],token)).Trim();
@@ -132,6 +133,11 @@ public sealed class GitContentSession
     }
     public byte[] Drawing(GitLevel level)=>File.ReadAllBytes(Contained("resources/"+level.ImagePath));
     public JsonNode LevelData(string id)=>((JsonArray)manifest["levels"]!).Single(n=>n!["id"]!.GetValue<string>()==id)!.DeepClone();
+    public async Task<bool> IsCurrent(CancellationToken token)
+    {
+        string remoteState=await Git(["ls-remote","origin","refs/heads/main"],token);
+        return remoteState.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()==baseCommit;
+    }
     public Task<string> Config(string key,CancellationToken token)=>Git(["config","--get",key],token,allowMissing:true);
     Task<string> Git(string[] args,CancellationToken token,bool allowMissing=false)=>Run(Folder,args,token,allowMissing);
     static async Task<string> Run(string? directory,string[] args,CancellationToken token,bool allowMissing=false)

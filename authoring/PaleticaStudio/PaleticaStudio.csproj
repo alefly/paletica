@@ -9,7 +9,7 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>PaleticaStudio</AssemblyName>
     <RootNamespace>PaleticaStudio</RootNamespace>
-    <Version>1.2.0</Version>
+    <Version>1.3.0</Version>
     <Company>Paletica</Company>
     <Description>Офлайн-редактор уровней Paletica</Description>
     <DebugType>embedded</DebugType>

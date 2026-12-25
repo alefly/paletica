@@ -7,73 +7,66 @@ namespace PaleticaStudio.Views;
 
 public partial class GitDialog : Window
 {
-    sealed class Preferences
-    {
-        public string Remote { get; set; }="https://github.com/alefly/paletica.git";
-        public string Author { get; set; }="";
-        public string Email { get; set; }="";
-    }
     readonly GitExport? export;
-    readonly string appData=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PaleticaStudio");
+    readonly bool persistPreferences;
+    readonly string? sessionParent;
+    GitPreferences preferences;
+    GitPublication publication;
     GitContentSession? session;
     CancellationTokenSource? cancellation;
-    bool ready,busy,published,closeAfter;
-    public GitDialog(GitExport? export)
+    bool ready,busy,closeAfter;
+    public GitDialog(GitExport? export,GitPreferences? testPreferences=null,string? sessionParent=null)
     {
-        InitializeComponent();this.export=export;
-        try
+        InitializeComponent();this.export=export;this.sessionParent=sessionParent;persistPreferences=testPreferences==null;
+        preferences=testPreferences??GitPreferences.Load();publication=new(preferences,sessionParent);
+        RemoteBox.Text=preferences.Remote;AuthorBox.Text=preferences.Author;EmailBox.Text=preferences.Email;
+        if(export!=null)
         {
-            var path=Path.Combine(appData,"git-settings.json");if(File.Exists(path)&&new FileInfo(path).Length<1024*1024)
-            {var p=JsonSerializer.Deserialize<Preferences>(File.ReadAllBytes(path),Storage.Json);if(p!=null){RemoteBox.Text=p.Remote;AuthorBox.Text=p.Author;EmailBox.Text=p.Email;}}
+            var level=JsonNode.Parse(export.Manifest)!["levels"]![0]!;
+            CurrentLevelInfo.Text=$"№{level["number"]!.GetValue<int>()} · {level["id"]!.GetValue<string>()}";
         }
-        catch{}
-        ready=true;Refresh();Closing+=(_,e)=>{if(busy){e.Cancel=true;closeAfter=true;cancellation?.Cancel();}};
-    }
-    void SavePreferences()
-    {
-        try{Directory.CreateDirectory(appData);File.WriteAllBytes(Path.Combine(appData,"git-settings.json"),JsonSerializer.SerializeToUtf8Bytes(new Preferences{Remote=RemoteBox.Text,Author=AuthorBox.Text,Email=EmailBox.Text},Storage.Json));}catch{}
+        ready=true;Refresh();Loaded+=async(_,_)=>await LoadCatalogue();
+        Closing+=(_,e)=>{if(busy){e.Cancel=true;closeAfter=true;cancellation?.Cancel();}};
     }
     void Refresh()
     {
-        if(!ready)return;bool pending=session?.Prepared==true&&!published;
-        RemoteBox.IsEnabled=!busy;LoadButton.IsEnabled=!busy;LoadButton.Content=session==null?"Загрузить каталог":"Обновить сеанс";
-        AddButton.IsEnabled=export!=null&&session!=null&&!busy&&!pending&&!published;GitNumberBox.IsEnabled=GitIdBox.IsEnabled=AddButton.IsEnabled;
-        var selected=LevelsList.SelectedItem as GitLevel;ArchiveButton.IsEnabled=selected?.Archived==false&&!busy&&!pending&&!published;RestoreButton.IsEnabled=selected?.Archived==true&&!busy&&!pending&&!published;
-        SendButton.IsEnabled=pending&&!busy&&!string.IsNullOrWhiteSpace(AuthorBox.Text)&&!string.IsNullOrWhiteSpace(EmailBox.Text);
-        AuthorBox.IsEnabled=!busy;EmailBox.IsEnabled=!busy;LevelsList.IsEnabled=!busy;ShowArchivedBox.IsEnabled=!busy;
-        CancelButton.Visibility=busy?Visibility.Visible:Visibility.Collapsed;Progress.IsIndeterminate=busy;
+        if(!ready)return;RemoteBox.IsEnabled=AuthorBox.IsEnabled=EmailBox.IsEnabled=ApplySettingsButton.IsEnabled=!busy;
+        LoadButton.IsEnabled=!busy;AddButton.IsEnabled=export!=null&&!busy;
+        var selected=LevelsList.SelectedItem as GitLevel;ArchiveButton.IsEnabled=selected?.Archived==false&&!busy;RestoreButton.IsEnabled=selected?.Archived==true&&!busy;
+        LevelsList.IsEnabled=ShowArchivedBox.IsEnabled=!busy;CancelButton.Visibility=busy?Visibility.Visible:Visibility.Collapsed;
     }
     async Task Run(Func<CancellationToken,Task> operation)
     {
-        if(busy)return;busy=true;cancellation=new();Refresh();
+        if(busy)return;busy=true;cancellation=new();Progress.Value=.05;Progress.IsIndeterminate=true;Refresh();
         try{await operation(cancellation.Token);}
-        catch(OperationCanceledException){StatusText.Text="Операция остановлена. Подготовленный сеанс можно проверить или обновить.";}
-        catch(Exception ex){StatusText.Text=ex.Message;MessageBox.Show(this,ex.Message,"Git · Paletica",MessageBoxButton.OK,MessageBoxImage.Warning);}
-        finally{busy=false;cancellation.Dispose();cancellation=null;Refresh();if(closeAfter){closeAfter=false;_ = Dispatcher.BeginInvoke(Close);}}
+        catch(OperationCanceledException){StatusText.Text="Операция остановлена. Для продолжения нажмите ту же кнопку.";}
+        catch(Exception ex)
+        {
+            StatusText.Text=ex.Message;if(ex.Message.Contains("не настроены имя"))Advanced.IsExpanded=true;
+            MessageBox.Show(this,ex.Message,"Paletica · Уровни",MessageBoxButton.OK,MessageBoxImage.Warning);
+        }
+        finally
+        {
+            session=publication.Session;busy=false;cancellation.Dispose();cancellation=null;Progress.IsIndeterminate=false;Filter();Refresh();
+            if(session!=null){DiffBox.Text=session.Diff.Length>0?session.Diff:"Изменений нет.";WorkingFolderBox.Text=session.Folder;}
+            if(closeAfter){closeAfter=false;_ = Dispatcher.BeginInvoke(Close);}
+        }
     }
-    async void Load_Click(object sender,RoutedEventArgs e)
+    async Task LoadCatalogue()
     {
-        if(session?.Prepared==true&&!published&&MessageBox.Show(this,"В этом сеансе есть неотправленные изменения. Новый сеанс загрузит main заново. Прежняя рабочая папка останется на диске. Продолжить?","Новый сеанс Git",MessageBoxButton.YesNo,MessageBoxImage.Question)!=MessageBoxResult.Yes)return;
         await Run(async token=>
         {
-            StatusText.Text="Загружаем main в отдельную рабочую копию…";
-            var next=new GitContentSession(RemoteBox.Text,Path.Combine(appData,"GitSessions"));await next.Load(token);session=next;published=false;
-            if(AuthorBox.Text.Length==0)AuthorBox.Text=(await next.Config("user.name",token)).Trim();if(EmailBox.Text.Length==0)EmailBox.Text=(await next.Config("user.email",token)).Trim();
-            if(export!=null)
-            {
-                var level=JsonNode.Parse(export.Manifest)!["levels"]![0]!;int number=Math.Max(next.NextNumber,level["number"]!.GetValue<int>());string id=level["id"]!.GetValue<string>();
-                if(next.Levels.Any(l=>l.Id==id))id=id[..Math.Min(id.Length,80)]+"_"+number;
-                GitNumberBox.Text=number.ToString();GitIdBox.Text=id;
-            }
-            DiffBox.Text="Изменения не подготовлены. Выберите действие слева.";WorkingFolderBox.Text=next.Folder;Filter();
-            CatalogueInfo.Text=$"Активных: {next.Levels.Count(l=>!l.Archived)} · в архиве: {next.Levels.Count(l=>l.Archived)} · следующий номер: {next.NextNumber}";
-            StatusText.Text=export==null?"Каталог загружен. Для добавления картины сначала подготовьте её в редакторе.":"Каталог загружен. Можно добавить текущую картину или подготовить архивирование.";SavePreferences();
+            StatusText.Text="Загружаем уровни…";session=await publication.Load(token);Filter();if(LevelsList.Items.Count>0)LevelsList.SelectedIndex=0;Progress.Value=1;
+            StatusText.Text="Готово. Публикация, архивирование и восстановление выполняются одной кнопкой.";
         });
     }
+    async void Load_Click(object sender,RoutedEventArgs e)=>await LoadCatalogue();
     void Filter()
     {
-        var selected=(LevelsList.SelectedItem as GitLevel)?.Id;LevelsList.ItemsSource=session?.Levels.Where(l=>ShowArchivedBox.IsChecked==true||!l.Archived).ToList();
+        string? selected=(LevelsList.SelectedItem as GitLevel)?.Id;
+        LevelsList.ItemsSource=session?.Levels.Where(l=>ShowArchivedBox.IsChecked==true||!l.Archived).ToList();
         LevelsList.SelectedItem=session?.Levels.FirstOrDefault(l=>l.Id==selected&&(ShowArchivedBox.IsChecked==true||!l.Archived));
+        if(session!=null)CatalogueInfo.Text=$"Активных: {session.Levels.Count(l=>!l.Archived)} · в архиве: {session.Levels.Count(l=>l.Archived)}";
     }
     void Filter_Changed(object sender,RoutedEventArgs e){if(ready)Filter();}
     void Level_Changed(object sender,SelectionChangedEventArgs e)
@@ -96,36 +89,33 @@ public partial class GitDialog : Window
         }
         catch(Exception ex){StatusText.Text="Не удалось показать превью: "+ex.Message;}
     }
+    IProgress<(double,string)> PublicationProgress()=>new Progress<(double,string)>(v=>{Progress.IsIndeterminate=false;Progress.Value=v.Item1;StatusText.Text=v.Item2;});
     async void Add_Click(object sender,RoutedEventArgs e)
     {
-        if(session==null||export==null)return;await Run(async token=>
+        if(export==null)return;await Run(async token=>
         {
-            if(!int.TryParse(GitNumberBox.Text,out int number)||number<1)throw new FormatException("Укажите положительный номер в Git.");
-            string id=GitIdBox.Text.Trim();if(!System.Text.RegularExpressions.Regex.IsMatch(id,@"^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$")||System.Text.RegularExpressions.Regex.IsMatch(id,@"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$",System.Text.RegularExpressions.RegexOptions.IgnoreCase))throw new FormatException("Укажите допустимый новый ID: латиница, цифры, дефис, подчёркивание; до 96 символов.");
-            var changed=JsonNode.Parse(export.Manifest)!;changed["levels"]![0]!["id"]=id;changed["levels"]![0]!["number"]=number;changed["levels"]![0]!["image"]!["url"]="images/"+id+".json";
-            await session.PrepareExport(new(JsonSerializer.SerializeToUtf8Bytes(changed,Storage.Json),export.Drawing),token);Prepared();
+            var result=await publication.Publish(export,token,PublicationProgress());session=publication.Session;StatusText.Text=result.Message;Progress.Value=1;
         });
     }
     async void Archive_Click(object sender,RoutedEventArgs e)=>await Archive(true);
     async void Restore_Click(object sender,RoutedEventArgs e)=>await Archive(false);
-    async Task Archive(bool archived)
+    async Task Archive(bool archive)
     {
-        if(session==null||LevelsList.SelectedItem is not GitLevel selected)return;
-        await Run(async token=>{await session.PrepareArchive(selected.Id,archived,token);Prepared();});
-    }
-    void Prepared()
-    {
-        DiffBox.Text=session!.Diff;StatusText.Text="Подготовлено: "+session.Summary+". Проверьте diff, затем нажмите «Сделать commit и push».";Filter();
-        CatalogueInfo.Text=$"Активных: {session.Levels.Count(l=>!l.Archived)} · в архиве: {session.Levels.Count(l=>l.Archived)} · следующий номер: {session.NextNumber}";
-    }
-    async void Send_Click(object sender,RoutedEventArgs e)
-    {
-        if(session==null)return;await Run(async token=>
+        if(LevelsList.SelectedItem is not GitLevel selected)return;await Run(async token=>
         {
-            StatusText.Text="Проверяем main, создаём commit и отправляем… При запросе входа используйте окно Git.";
-            string sha=await session.Publish(AuthorBox.Text,EmailBox.Text,token);published=true;SavePreferences();StatusText.Text="Отправлено в main: "+sha+". Серверное автообновление подхватит изменения. Для следующего действия обновите сеанс.";
+            var result=await publication.Archive(selected.Id,archive,token,PublicationProgress());session=publication.Session;StatusText.Text=result.Message;Progress.Value=1;
         });
     }
-    void Identity_Changed(object sender,TextChangedEventArgs e){if(ready)Refresh();}
+    async void ApplySettings_Click(object sender,RoutedEventArgs e)
+    {
+        if(busy)return;
+        try
+        {
+            var changed=new GitPreferences{Remote=RemoteBox.Text.Trim(),Author=AuthorBox.Text.Trim(),Email=EmailBox.Text.Trim()};
+            _=new GitContentSession(changed.Remote,Path.Combine(GitPreferences.AppFolder,"GitSessions"));
+            if(persistPreferences)changed.Save();preferences=changed;publication=new(preferences,sessionParent);session=null;await LoadCatalogue();
+        }
+        catch(Exception ex){StatusText.Text=ex.Message;MessageBox.Show(this,ex.Message,"Настройки",MessageBoxButton.OK,MessageBoxImage.Warning);}
+    }
     void Cancel_Click(object sender,RoutedEventArgs e)=>cancellation?.Cancel();
 }

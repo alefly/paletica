@@ -1709,7 +1709,7 @@
     },
     {
       "id": "cherry_007",
-      "number": 7,
+      "number": 8,
       "image": {
         "url": "images/cherry_007.json",
         "sha256": "606fb9bdf76aca483d3d13c1992e683f1b071fa9f86ff69f624837461fc1efed",
@@ -2551,7 +2551,7 @@
     },
     {
       "id": "level_009",
-      "number": 8,
+      "number": 7,
       "image": {
         "url": "images/level_009.json",
         "sha256": "61899084dc47cf9e965c80a95dcb1d025ab3a50cc12566c7167ef570f39cbbe1",

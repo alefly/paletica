@@ -2849,5 +2849,8 @@
         }
       ]
     }
+  ],
+  "archivedLevelIds": [
+    "starlit_path_002"
   ]
 }

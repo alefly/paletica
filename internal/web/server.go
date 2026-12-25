@@ -168,6 +168,14 @@ func (s *Server) levels(w http.ResponseWriter, r *http.Request) {
 		failure(w, r, 400, "bad_schema", "schema=1 is required")
 		return
 	}
+	activeOnly := false
+	if values, ok := q["activeOnly"]; ok {
+		if len(values) != 1 || (values[0] != "1" && values[0] != "0") {
+			failure(w, r, 400, "bad_query", "activeOnly must appear once and be 0 or 1")
+			return
+		}
+		activeOnly = values[0] == "1"
+	}
 	limit := 10
 	if values, ok := q["limit"]; ok {
 		if len(values) != 1 {
@@ -204,12 +212,21 @@ func (s *Server) levels(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	start := sort.Search(len(snapshot.Levels), func(i int) bool { return snapshot.Levels[i].Number > after })
-	end := min(start+limit, len(snapshot.Levels))
+	levels := snapshot.Levels
+	if activeOnly {
+		levels = make([]catalog.Level, 0, len(snapshot.Levels))
+		for _, level := range snapshot.Levels {
+			if !snapshot.Archived[level.ID] {
+				levels = append(levels, level)
+			}
+		}
+	}
+	start := sort.Search(len(levels), func(i int) bool { return levels[i].Number > after })
+	end := min(start+limit, len(levels))
 	result := page{Schema: 1, Levels: make([]catalog.Level, 0, end-start)}
-	result.Levels = append(result.Levels, snapshot.Levels[start:end]...)
-	if end < len(snapshot.Levels) {
-		b, _ := json.Marshal(cursor{1, snapshot.Levels[end-1].Number})
+	result.Levels = append(result.Levels, levels[start:end]...)
+	if end < len(levels) {
+		b, _ := json.Marshal(cursor{1, levels[end-1].Number})
 		next := base64.RawURLEncoding.EncodeToString(b)
 		result.NextCursor = &next
 	}

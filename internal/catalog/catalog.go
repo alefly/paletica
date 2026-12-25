@@ -43,8 +43,9 @@ type Level struct {
 	Colors []Color `json:"colors"`
 }
 type Bundle struct {
-	Schema int     `json:"schema"`
-	Levels []Level `json:"levels"`
+	Schema           int      `json:"schema"`
+	Levels           []Level  `json:"levels"`
+	ArchivedLevelIDs []string `json:"archivedLevelIds,omitempty"`
 }
 type Region struct {
 	ID          string    `json:"id"`
@@ -66,6 +67,7 @@ type Drawing struct {
 // Images keys are content-addressed public filenames.
 type Snapshot struct {
 	Levels   []Level
+	Archived map[string]bool
 	Images   map[string][]byte
 	Files    map[string][]byte
 	Manifest []byte
@@ -165,6 +167,13 @@ func loadFromRoot(root *os.Root) (*Snapshot, error) {
 		s.Images[name] = b
 		level.Image = Image{URL: "/v1/images/" + name, SHA256: digest, Bytes: len(b)}
 		s.Levels = append(s.Levels, level)
+	}
+	s.Archived = make(map[string]bool)
+	for _, id := range bundle.ArchivedLevelIDs {
+		if !ids[id] || s.Archived[id] {
+			return nil, fmt.Errorf("archivedLevelIds contains unknown or duplicate id %q", id)
+		}
+		s.Archived[id] = true
 	}
 	sort.Slice(s.Levels, func(i, j int) bool { return s.Levels[i].Number < s.Levels[j].Number })
 	h := sha256.New()

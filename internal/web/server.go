@@ -168,7 +168,7 @@ func (s *Server) levels(w http.ResponseWriter, r *http.Request) {
 		failure(w, r, 400, "bad_schema", "schema=1 is required")
 		return
 	}
-	activeOnly := false
+	activeOnly := true
 	if values, ok := q["activeOnly"]; ok {
 		if len(values) != 1 || (values[0] != "1" && values[0] != "0") {
 			failure(w, r, 400, "bad_query", "activeOnly must appear once and be 0 or 1")

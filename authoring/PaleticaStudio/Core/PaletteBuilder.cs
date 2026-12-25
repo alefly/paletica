@@ -33,6 +33,16 @@ public static class PaletteBuilder
     {
         if(clusters.Count<locks.Count)throw new InvalidOperationException("В изображении меньше различных цветовых групп, чем закреплённых смесей. Снимите часть закреплений.");
         recipes=recipes.ToList();
+        if(locks.Count<clusters.Count)
+        {
+            var coarse=recipes.Select(r=>(Recipe:r,Lab:r.Lab)).ToArray();var seen=recipes.Select(r=>r.Hex).ToHashSet();
+            foreach(var cluster in clusters)
+            {
+                token.ThrowIfCancellationRequested();
+                var seeds=coarse.OrderBy(r=>PaintMixer.MatchCost(cluster.Lab,r.Lab)).GroupBy(r=>string.Join("|",r.Recipe.Pigments.Order())).Take(6).Select(g=>g.First().Recipe).ToArray();
+                foreach(var recipe in PaintMixer.Refine(cluster.Lab,seeds,token))if(seen.Add(recipe.Hex))recipes.Add(recipe);
+            }
+        }
         foreach(var item in locks)if(!recipes.Any(r=>r.Hex==item.Hex&&r.Pigments.SequenceEqual(item.Recipe.Pigments)&&r.Portions.SequenceEqual(item.Recipe.Portions)))recipes.Add(item.Recipe);
         var labs=recipes.Select(r=>r.Lab).ToArray();var assignment=Enumerable.Repeat(-1,clusters.Count).ToArray();var fixedSlots=new HashSet<int>();
         foreach(var item in locks)
@@ -42,7 +52,7 @@ public static class PaletteBuilder
             assignment[slot]=r;fixedSlots.Add(slot);
         }
         var costs=new double[clusters.Count][];
-        for(int i=0;i<clusters.Count;i++){token.ThrowIfCancellationRequested();costs[i]=labs.Select(l=>Math.Pow(ColourScience.DeltaE(clusters[i].Lab,l),2)).ToArray();}
+        for(int i=0;i<clusters.Count;i++){token.ThrowIfCancellationRequested();costs[i]=labs.Select(l=>PaintMixer.MatchCost(clusters[i].Lab,l)).ToArray();}
         bool Fits(int slot,int r)
         {
             for(int j=0;j<assignment.Length;j++)if(j!=slot&&assignment[j]>=0&&ColourScience.DeltaE(labs[r],labs[assignment[j]])<=3.00001)return false;

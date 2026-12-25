@@ -19,7 +19,7 @@ public static class Storage
         if(draft.Regions.Count<1||draft.Regions.Count>254)issues.Add("Допустимо 1–254 векторные области.");
         foreach(var shade in draft.Palette)
         {
-            if(!catalog.Contains(shade.Recipe))issues.Add($"{shade.Id}: рецепт отсутствует в загруженных таблицах.");
+            if(!catalog.Contains(shade.Recipe))issues.Add($"{shade.Id}: рецепт не подтверждён таблицей или расчётом смешивания.");
             if(!rule.Allows(shade.Recipe,options.Number))issues.Add($"{shade.Id}: смесь выходит за пределы 2–5 красок и 30 порций.");
             var regions=draft.Regions.Where(r=>r.Colour==draft.Palette.IndexOf(shade)).ToArray();
             if(regions.Length==0)issues.Add($"{shade.Id}: у цвета нет областей.");

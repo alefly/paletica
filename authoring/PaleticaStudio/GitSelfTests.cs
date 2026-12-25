@@ -49,6 +49,37 @@ static class GitSelfTests
         var fourth=third.Copy();fourth.Id="one_click_004";fourth.Number=4;var fourthBytes=Storage.Bundle(draft,fourth,catalog);var fourthExport=new GitExport(fourthBytes.Manifest,fourthBytes.Drawing);
         var interruptedClick=new GitPublication(new GitPreferences{Remote=bare,Author="Studio Test",Email="studio@example.invalid"},Path.Combine(root,"one-click-retry"));
         File.WriteAllText(hook,"#!/bin/sh\nexit 1\n",new UTF8Encoding(false));await Reject(async()=>{await interruptedClick.Publish(fourthExport,CancellationToken.None);},"one-click failed push can be retried with the same button");string preparedCommit=interruptedClick.Session!.Commit;File.Delete(hook);var clickRetry=await interruptedClick.Publish(fourthExport,CancellationToken.None);Check(preparedCommit.Length==40&&clickRetry.Commit==preparedCommit,"one-click retry reuses previously created commit");
+        var reorderClick=new GitPublication(new GitPreferences{Remote=bare,Author="Studio Test",Email="studio@example.invalid"},Path.Combine(root,"reorder"));
+        var beforeOrder=await reorderClick.Load(CancellationToken.None);
+        var originals=beforeOrder.Levels.ToDictionary(l=>l.Id,l=>(Level:beforeOrder.LevelData(l.Id),Drawing:beforeOrder.Drawing(l)));
+        // The production preview path must work with frozen Geometry.Parse results.
+        foreach(var level in beforeOrder.Levels)
+        {
+            var preview=GitPreview.Render(beforeOrder,level,240);var pixels=Imaging.Pixels(preview);
+            Check(preview.IsFrozen&&preview.PixelWidth==240&&pixels.Bgra.Chunk(4).Select(p=>$"{p[2]:X2}{p[1]:X2}{p[0]:X2}").Distinct().Count()>1,"Git preview renders actual frozen geometry: "+level.Id);
+        }
+        File.WriteAllBytes(Path.Combine(output,"git-preview.png"),Imaging.Png(GitPreview.Render(beforeOrder,beforeOrder.Levels[0],500)));
+        var reordered=await reorderClick.Reorder(options.Id,third.Id,1,3,CancellationToken.None);
+        var afterOrder=await Load();
+        Check(reordered.Commit.Length==40&&afterOrder.Levels.Single(l=>l.Id==options.Id).Number==3&&afterOrder.Levels.Single(l=>l.Id==third.Id).Number==1,"one-click reorder exchanges actual published numbers");
+        foreach(var level in afterOrder.Levels)
+        {
+            var previous=originals[level.Id].Level.DeepClone();previous["number"]=level.Number;
+            Check(JsonNode.DeepEquals(previous,afterOrder.LevelData(level.Id))&&originals[level.Id].Drawing.SequenceEqual(afterOrder.Drawing(level)),"reorder preserves id colours and exact image bytes: "+level.Id);
+        }
+        before=(await Git(bare,["rev-parse","main"])).Trim();
+        var sameOrder=await reorderClick.Reorder(options.Id,third.Id,1,3,CancellationToken.None);
+        Check(sameOrder.AlreadyDone&&(await Git(bare,["rev-parse","main"])).Trim()==before,"reorder retry does not swap numbers back");
+        File.WriteAllText(hook,"#!/bin/sh\nexit 1\n",new UTF8Encoding(false));
+        await Reject(async()=>{await reorderClick.Reorder(options.Id,third.Id,3,1,CancellationToken.None);},"reorder rejected push retains operation for retry");
+        string reorderCommit=reorderClick.Session!.Commit;File.Delete(hook);
+        var orderRetry=await reorderClick.Reorder(options.Id,third.Id,3,1,CancellationToken.None);
+        Check(reorderCommit.Length==40&&orderRetry.Commit==reorderCommit,"reorder retry sends the same prepared commit");
+        var concurrent=new GitPublication(new GitPreferences{Remote=bare,Author="Studio Test",Email="studio@example.invalid"},Path.Combine(root,"reorder-race"));
+        await concurrent.Reorder(options.Id,added.Id,1,2,CancellationToken.None);
+        string raceHead=(await Git(bare,["rev-parse","main"])).Trim();
+        await Reject(async()=>{await reorderClick.Reorder(options.Id,third.Id,1,3,CancellationToken.None);},"stale reorder rejects changed numbers after concurrent publication");
+        Check((await Git(bare,["rev-parse","main"])).Trim()==raceHead,"stale reorder preserves concurrent main");
         File.WriteAllText(Path.Combine(output,"git-test-origin.txt"),bare);
     }
     static async Task<string> Git(string directory,string[] args)

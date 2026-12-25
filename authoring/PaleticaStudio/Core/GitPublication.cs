@@ -59,6 +59,17 @@ public sealed class GitPublication
             await s.PrepareArchive(id,archive,ct);return null;
         },archive?"Уровень убран в архив.":"Уровень восстановлен.",token,progress);
     }
+    public Task<GitPublishResult> Reorder(string id,string otherId,int number,int otherNumber,CancellationToken token,IProgress<(double,string)>? progress=null)
+    {
+        if(id==otherId||number==otherNumber)throw new InvalidOperationException("Для перестановки нужны два разных уровня.");
+        return Execute($"reorder:{id}:{otherId}:{number}:{otherNumber}",async(s,ct)=>
+        {
+            var first=s.Levels.SingleOrDefault(l=>l.Id==id)??throw new InvalidOperationException("Уровень больше не найден в каталоге.");
+            var second=s.Levels.SingleOrDefault(l=>l.Id==otherId)??throw new InvalidOperationException("Соседний уровень больше не найден в каталоге.");
+            if(first.Number==otherNumber&&second.Number==number)return "Уровни уже стоят в указанном порядке.";
+            await s.PrepareReorder(id,otherId,number,otherNumber,ct);return null;
+        },$"Порядок сохранён: уровень {id} теперь №{otherNumber}.",token,progress);
+    }
     async Task<GitPublishResult> Execute(string key,Func<GitContentSession,CancellationToken,Task<string?>> prepare,string success,CancellationToken token,IProgress<(double,string)>? progress)
     {
         for(int attempt=0;attempt<2;attempt++)

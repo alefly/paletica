@@ -1,4 +1,4 @@
-// Package catalog validates immutable Paletica level bundles.
+// Package catalog validates Paletica bundles with immutable level content.
 package catalog
 
 import (
@@ -299,7 +299,8 @@ func validateLevel(level Level, b []byte) error {
 }
 func finite(v float64) bool { return !math.IsNaN(v) && !math.IsInf(v, 0) }
 
-// Compatible enforces immutable existing levels and append-only numbering.
+// Compatible preserves level identity/content and the set of published numbers.
+// Existing levels may exchange numbers; new levels still append above the old maximum.
 func Compatible(previous, next *Snapshot) error {
 	if previous == nil {
 		return nil
@@ -309,6 +310,10 @@ func Compatible(previous, next *Snapshot) error {
 		incoming[level.ID] = level
 	}
 	maxNumber := 0
+	oldNumbers := map[int]bool{}
+	for _, level := range previous.Levels {
+		oldNumbers[level.Number] = true
+	}
 	oldIDs := map[string]bool{}
 	for _, level := range previous.Levels {
 		oldIDs[level.ID] = true
@@ -319,6 +324,11 @@ func Compatible(previous, next *Snapshot) error {
 		if !ok {
 			return fmt.Errorf("published level %q cannot be removed", level.ID)
 		}
+		if !oldNumbers[current.Number] {
+			return fmt.Errorf("published level %q must use an existing published number", level.ID)
+		}
+		// number is the mutable map position; progress and content are keyed by id.
+		level.Number = current.Number
 		a, _ := json.Marshal(level)
 		b, _ := json.Marshal(current)
 		if !bytes.Equal(a, b) {

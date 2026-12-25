@@ -1,6 +1,5 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using System.Text.Json.Nodes;
 using PaleticaStudio.Core;
 namespace PaleticaStudio.Views;
@@ -15,6 +14,7 @@ public partial class GitDialog : Window
     GitContentSession? session;
     CancellationTokenSource? cancellation;
     bool ready,busy,closeAfter;
+    (string Id,string Other,int Number,int OtherNumber,int Direction)? retrySwap;
     public GitDialog(GitExport? export,GitPreferences? testPreferences=null,string? sessionParent=null)
     {
         InitializeComponent();this.export=export;this.sessionParent=sessionParent;persistPreferences=testPreferences==null;
@@ -33,6 +33,9 @@ public partial class GitDialog : Window
         if(!ready)return;RemoteBox.IsEnabled=AuthorBox.IsEnabled=EmailBox.IsEnabled=ApplySettingsButton.IsEnabled=!busy;
         LoadButton.IsEnabled=!busy;AddButton.IsEnabled=export!=null&&!busy;
         var selected=LevelsList.SelectedItem as GitLevel;ArchiveButton.IsEnabled=selected?.Archived==false&&!busy;RestoreButton.IsEnabled=selected?.Archived==true&&!busy;
+        int index=LevelsList.SelectedIndex;
+        MoveUpButton.IsEnabled=!busy&&selected!=null&&(index>0||retrySwap is { Direction:-1 } pendingUp&&pendingUp.Id==selected.Id);
+        MoveDownButton.IsEnabled=!busy&&selected!=null&&(index>=0&&index<LevelsList.Items.Count-1||retrySwap is { Direction:1 } pendingDown&&pendingDown.Id==selected.Id);
         LevelsList.IsEnabled=ShowArchivedBox.IsEnabled=!busy;CancelButton.Visibility=busy?Visibility.Visible:Visibility.Collapsed;
     }
     async Task Run(Func<CancellationToken,Task> operation)
@@ -56,7 +59,7 @@ public partial class GitDialog : Window
     {
         await Run(async token=>
         {
-            StatusText.Text="Загружаем уровни…";session=await publication.Load(token);Filter();if(LevelsList.Items.Count>0)LevelsList.SelectedIndex=0;Progress.Value=1;
+            retrySwap=null;StatusText.Text="Загружаем уровни…";session=await publication.Load(token);Filter();if(LevelsList.Items.Count>0)LevelsList.SelectedIndex=0;Progress.Value=1;
             StatusText.Text="Готово. Публикация, архивирование и восстановление выполняются одной кнопкой.";
         });
     }
@@ -75,19 +78,29 @@ public partial class GitDialog : Window
         if(session==null||LevelsList.SelectedItem is not GitLevel level)return;
         try
         {
-            var info=session.LevelData(level.Id);var bytes=session.Drawing(level);if(bytes.Length>32*1024*1024)throw new FormatException("Рисунок превышает 32 МиБ.");
-            var drawing=JsonNode.Parse(bytes)!;var regions=JsonSerializer.Deserialize<List<NativeRegion>>(drawing["regions"]!.ToJsonString(),Storage.Json)!;
-            var colours=(JsonArray)info["colors"]!;var shades=new List<Swatch>();
-            for(int i=0;i<colours.Count;i++)
-            {
-                var c=colours[i]!;string hex=c["target"]!.GetValue<string>();shades.Add(new(){Id=c["id"]!.GetValue<string>(),Recipe=new(hex,[],[],"Git",0)});
-                var ids=((JsonArray)c["regions"]!).Select(v=>v!.GetValue<string>()).ToHashSet();foreach(var r in regions.Where(r=>ids.Contains(r.Id)))r.Colour=i;
-            }
-            var viewBox=((JsonArray)drawing["viewBox"]!).Select(v=>v!.GetValue<double>()).ToArray();
-            foreach(var r in regions){var geometry=Geometry.Parse(r.D);var transform=new TransformGroup();transform.Children.Add(new TranslateTransform(-viewBox[0],-viewBox[1]));transform.Children.Add(new ScaleTransform(1000/viewBox[2],1000/viewBox[3]));geometry.Transform=transform;geometry.Freeze();r.Geometry=geometry;}
-            PreviewImage.Source=Storage.Render(new Draft{Palette=shades,Regions=regions},300);ColourSamples.ItemsSource=shades.Select(s=>s.Hex).ToArray();
+            PreviewImage.Source=GitPreview.Render(session,level,700);
+            var colours=(JsonArray)session.LevelData(level.Id)["colors"]!;
+            ColourSamples.ItemsSource=colours.Select(c=>c!["target"]!.GetValue<string>()).ToArray();
         }
-        catch(Exception ex){StatusText.Text="Не удалось показать превью: "+ex.Message;}
+        catch(Exception ex){StatusText.Text="Не удалось показать превью. Подробности — в дополнительных настройках.";DiffBox.Text=ex.ToString();}
+    }
+    async void MoveUp_Click(object sender,RoutedEventArgs e)=>await Move(-1);
+    async void MoveDown_Click(object sender,RoutedEventArgs e)=>await Move(1);
+    async Task Move(int direction)
+    {
+        if(busy||LevelsList.SelectedItem is not GitLevel selected)return;
+        var pending=retrySwap;
+        if(pending==null||pending.Value.Id!=selected.Id||pending.Value.Direction!=direction)
+        {
+            int target=LevelsList.SelectedIndex+direction;if(target<0||target>=LevelsList.Items.Count)return;
+            var other=(GitLevel)LevelsList.Items[target];pending=(selected.Id,other.Id,selected.Number,other.Number,direction);
+        }
+        retrySwap=pending;var swap=pending.Value;
+        await Run(async token=>
+        {
+            var result=await publication.Reorder(swap.Id,swap.Other,swap.Number,swap.OtherNumber,token,PublicationProgress());
+            session=publication.Session;retrySwap=null;StatusText.Text=result.Message;Progress.Value=1;
+        });
     }
     IProgress<(double,string)> PublicationProgress()=>new Progress<(double,string)>(v=>{Progress.IsIndeterminate=false;Progress.Value=v.Item1;StatusText.Text=v.Item2;});
     async void Add_Click(object sender,RoutedEventArgs e)

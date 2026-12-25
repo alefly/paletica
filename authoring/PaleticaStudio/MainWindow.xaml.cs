@@ -27,7 +27,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();PaletteList.ItemsSource=palette;MergeBox.ItemsSource=palette;PatchColourBox.ItemsSource=palette;
-        ready=true;CatalogInfo.Text=$"{catalog.Rows.Count} рецептов в двух встроенных таблицах. Новые таблицы можно импортировать.";
+        ready=true;CatalogInfo.Text=$"{catalog.Rows.Count} рецептов из таблиц + расчёт новых смесей, включая серые и тёмные.";
         Number_Changed(this,null!);RefreshAll();Closing+=ClosingWindow;PreviewKeyDown+=Keys;
     }
     EditorOptions ReadOptions()
@@ -99,7 +99,7 @@ public partial class MainWindow : Window
         try
         {
             var issues=Storage.Validate(draft,ReadOptions(),catalog);ExportButton.IsEnabled=issues.Count==0;PublishButton.IsEnabled=issues.Count==0;
-            if(issues.Count>0)StatusText.Text=issues[0];else StatusText.Text=$"Можно экспортировать · {draft.Palette.Count} оттенков · {draft.Regions.Count} областей · рецепты из таблиц";
+            if(issues.Count>0)StatusText.Text=issues[0];else StatusText.Text=$"Можно экспортировать · {draft.Palette.Count} оттенков · {draft.Regions.Count} областей · рецепты проверены";
         }
         catch(Exception e){StatusText.Text=e.Message;}
     }

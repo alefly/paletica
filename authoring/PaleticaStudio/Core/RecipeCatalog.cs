@@ -16,11 +16,12 @@ public sealed class RecipeCatalog
             rows.AddRange(ParseCsv(reader.ReadToEnd(),name[8..]));
         }
         if(rows.Count==0)throw new InvalidOperationException("Не найдены встроенные таблицы рецептов.");
+        if(rows.Any(r=>PaintMixer.MixHex(r.Pigments,r.Portions)!=r.Hex))throw new InvalidOperationException("Расчёт смешивания не совпадает с исходными таблицами.");
     }
     public List<Recipe> Eligible(int number)
     {
         var rule=Difficulty.For(number);
-        return rows.Where(r=>rule.Allows(r,number)).GroupBy(r=>r.Hex).Select(g=>g.OrderBy(r=>r.Pigments.Length).ThenBy(r=>r.Portions.Sum()).First()).ToList();
+        return rows.Concat(PaintMixer.Candidates).Where(r=>rule.Allows(r,number)).GroupBy(r=>r.Hex).Select(g=>g.OrderBy(r=>r.Pigments.Length).ThenBy(r=>r.Portions.Sum()).First()).ToList();
     }
     public void Import(IEnumerable<Recipe> values)
     {
@@ -28,7 +29,13 @@ public sealed class RecipeCatalog
         var keys=rows.Select(Key).ToHashSet();
         foreach(var r in list)if(keys.Add(Key(r))){rows.Add(r);Imported.Add(r);}
     }
-    public bool Contains(Recipe recipe)=>rows.Any(r=>Key(r)==Key(recipe));
+    public bool Contains(Recipe recipe)
+    {
+        if(rows.Any(r=>Key(r)==Key(recipe)))return true;
+        if(recipe.Source!=PaintMixer.Source)return false;
+        try{Validate(recipe);return PaintMixer.MixHex(recipe.Pigments,recipe.Portions)==recipe.Hex;}catch(ArgumentException){return false;}catch(FormatException){return false;}
+    }
+    public List<Recipe> ProjectRecipes(IEnumerable<Swatch> palette)=>Imported.Concat(palette.Select(s=>s.Recipe).Where(r=>r.Source==PaintMixer.Source)).DistinctBy(Key).ToList();
     static string Key(Recipe r)=>r.Hex+"|"+string.Join(' ',r.Pigments)+"|"+string.Join(' ',r.Portions);
     public static void Validate(Recipe r)
     {

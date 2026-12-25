@@ -92,6 +92,16 @@ public sealed class GitContentSession
         Summary=$"{(archive?"Archive":"Restore")} Paletica level {level.Number}: {id}";
         await FinishPreparation(["resources/levels.json"],token);
     }
+    public async Task PrepareReorder(string id,string otherId,int number,int otherNumber,CancellationToken token)
+    {
+        EnsureIdle();if(id==otherId)throw new InvalidOperationException("Выберите два разных уровня.");
+        var first=((JsonArray)manifest["levels"]!).SingleOrDefault(n=>n!["id"]!.GetValue<string>()==id)??throw new InvalidOperationException("Уровень не найден.");
+        var second=((JsonArray)manifest["levels"]!).SingleOrDefault(n=>n!["id"]!.GetValue<string>()==otherId)??throw new InvalidOperationException("Соседний уровень не найден.");
+        if(first["number"]!.GetValue<int>()!=number||second["number"]!.GetValue<int>()!=otherNumber)throw new InvalidOperationException("Порядок уровней изменился. Обновите список и повторите перестановку.");
+        first["number"]=otherNumber;second["number"]=number;
+        Summary=$"Reorder Paletica levels: {id} to {otherNumber}, {otherId} to {number}";
+        await FinishPreparation(["resources/levels.json"],token);
+    }
     void EnsureIdle(){if(baseCommit.Length==0)throw new InvalidOperationException("Сначала загрузите Git-каталог.");if(Prepared)throw new InvalidOperationException("Сначала отправьте подготовленные изменения или обновите сеанс.");}
     async Task FinishPreparation(string[] files,CancellationToken token)
     {

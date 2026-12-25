@@ -20,6 +20,10 @@ static class SelfTests
         string jpeg=Path.Combine(output,"orientation.jpg");using(var file=File.Create(jpeg))encoder.Save(file);var rotated=Imaging.Load(jpeg);
         Check(rotated.PixelWidth==fixture.PixelHeight&&rotated.PixelHeight==fixture.PixelWidth,"JPEG EXIF orientation normalized");
         var catalog=new RecipeCatalog();Check(catalog.Rows.Count==1889,"embedded 1889 exact recipes");
+        Check(catalog.Rows.All(r=>PaintMixer.MixHex(r.Pigments,r.Portions)==r.Hex),"KM model reproduces all 1889 CSV colours byte-for-byte");
+        Check(PaintMixer.MixHex(["white","black"],[29,1])=="#D9D9DA"&&PaintMixer.MixHex(["white","black"],[1,29])=="#272729","neutral white-black control mixtures");
+        Reject(()=>PaintMixer.MixHex(["white","black"],[30,1]),"mixer rejects more than 30 portions");
+        CheckNeutralRecipes(catalog,Check);
         Check(Math.Abs(ColourScience.DeltaE(new(50,2.6772,-79.7751),new(50,0,-82.7485))-2.0425)<.0001,"CIEDE2000 reference");
         Reject(()=>RecipeCatalog.ParseCsv("HEX,pigments,recipe\n#FFFFFF,white black,1 -2","invalid.csv"),"invalid CSV rejected");
         var bitmap=sourcePath!=null?Imaging.Load(sourcePath):MakeImage();var crop=new CropBox(0,0,Math.Min(bitmap.PixelWidth,bitmap.PixelHeight));
@@ -37,8 +41,10 @@ static class SelfTests
         Check(holes==0&&overlaps==0,$"shared contours cover square without overlaps ({holes}/{overlaps})");
         var patch=draft.Patches.OrderByDescending(p=>p.Pixels.Length).First();var edited=draft.CopyForUndo();edited.Overrides.Add(new(){Pixels=(int[])patch.Pixels.Clone(),Angle=73,Width=9.5});Vectorizer.Rebuild(edited,options,CancellationToken.None);
         Check(edited.Regions.Any(r=>r.Id.StartsWith("patch_")&&r.Angle==73&&r.Width==9.5),"manual angle and width survive vectorization");
-        var project=new ProjectFile{SourceName="test.png",ImagePng=Imaging.Png(bitmap),Crop=crop,WorkCrop=crop,WorkSide=edited.Side,Options=options,ActiveOptions=options,Labels=edited.Labels,Palette=edited.Palette,Overrides=edited.Overrides};
+        var project=new ProjectFile{SourceName="test.png",ImagePng=Imaging.Png(bitmap),Crop=crop,WorkCrop=crop,WorkSide=edited.Side,Options=options,ActiveOptions=options,Labels=edited.Labels,Palette=edited.Palette,Overrides=edited.Overrides,ImportedRecipes=catalog.ProjectRecipes(edited.Palette)};
         string path=Path.Combine(output,"test.paletica-project");Storage.SaveProject(path,project);var loaded=Storage.LoadProject(path);
+        var reopenedCatalog=new RecipeCatalog();reopenedCatalog.Import(loaded.ImportedRecipes);
+        Check(loaded.Palette.All(s=>reopenedCatalog.Contains(s.Recipe)),"calculated mixtures travel with project as imported recipes");
         var restored=new Draft{Side=loaded.WorkSide,Labels=loaded.Labels,Palette=loaded.Palette,Overrides=loaded.Overrides,SourceLabs=Analyzer.SourceLabs(Imaging.Pixels(Imaging.Crop(Imaging.Decode(loaded.ImagePng),loaded.WorkCrop!,loaded.WorkSide)),CancellationToken.None)};
         Vectorizer.Rebuild(restored,loaded.ActiveOptions!,CancellationToken.None);Check(Storage.DrawingBytes(edited).SequenceEqual(Storage.DrawingBytes(restored)),"project round-trip exact native drawing");
         string bundle=Path.Combine(output,"bundle");Storage.ExportFolder(bundle,restored,options,catalog);Storage.ExportZip(Path.Combine(output,"level.zip"),restored,options,catalog);File.WriteAllBytes(Path.Combine(output,"preview.png"),Imaging.Png(Storage.Render(restored)));
@@ -66,6 +72,20 @@ static class SelfTests
         Reject(()=>JsonSerializer.Serialize(invalid,Storage.Json),"nonfinite settings rejected");
         await GitSelfTests.Run(output,draft,options,catalog,checks);
         File.WriteAllText(Path.Combine(output,"checks.json"),JsonSerializer.Serialize(new{checks,source=sourcePath,side=draft.Side,colours=draft.Palette.Count,regions=draft.Regions.Count},Storage.Json));
+    }
+    static void CheckNeutralRecipes(RecipeCatalog catalog,Action<bool,string> check)
+    {
+        var recipes=catalog.Eligible(7);
+        foreach(var (hex,maxError) in new[]{("#6C6C6C",2.0),("#B0B0B0",2.0),("#242A25",3.0),("#425053",2.0),("#E9E5D9",8.0),("#161511",6.0)})
+        {
+            var source=ColourScience.ToLab(hex);
+            var match=PaletteBuilder.Assign([new(source,1000)],recipes,[],CancellationToken.None).Single();
+            double chroma=Math.Sqrt(match.Recipe.Lab.A*match.Recipe.Lab.A+match.Recipe.Lab.B*match.Recipe.Lab.B);
+            check(match.Error<maxError&&chroma<12,$"neutral/dark source {hex} stays muted: {match.Hex}, DE={match.Error:F2}");
+            check(catalog.Contains(match.Recipe)&&PaintMixer.MixHex(match.Recipe.Pigments,match.Recipe.Portions)==match.Hex,$"calculated recipe {hex} has a matching real target");
+            check(!catalog.Contains(match.Recipe with { Hex="#010203",Source=PaintMixer.Source }),"forged calculated target rejected: "+hex);
+        }
+        check(recipes.Any(r=>r.Pigments.Length==5),"five-paint mixtures available without CSV import");
     }
     static void CheckObjectContours(List<string> checks)
     {

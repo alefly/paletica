@@ -26,7 +26,7 @@ public partial class MainWindow
                 var dialog=new SaveFileDialog{Title="Сохранить редактируемый проект",Filter="Проект Paletica|*.paletica-project",FileName=options.Id+".paletica-project",DefaultExt=".paletica-project",AddExtension=true};
                 if(dialog.ShowDialog(this)!=true)return false;path=dialog.FileName;
             }
-            Storage.SaveProject(path,new(){SourceName=sourceName,ImagePng=sourcePng,Crop=CropCanvas.Crop,WorkCrop=workCrop,Options=options,ActiveOptions=activeOptions.Copy(),NeedsGenerate=needsGenerate,WorkSide=draft?.Side??0,Labels=draft?.Labels??[],Palette=draft?.Palette??[],Overrides=draft?.Overrides??[],ImportedRecipes=catalog.Imported.ToList()});
+            Storage.SaveProject(path,new(){SourceName=sourceName,ImagePng=sourcePng,Crop=CropCanvas.Crop,WorkCrop=workCrop,Options=options,ActiveOptions=activeOptions.Copy(),NeedsGenerate=needsGenerate,WorkSide=draft?.Side??0,Labels=draft?.Labels??[],Palette=draft?.Palette??[],Overrides=draft?.Overrides??[],ImportedRecipes=catalog.ProjectRecipes(draft?.Palette??[])});
             projectPath=path;dirty=false;Title="Paletica Studio — "+Path.GetFileName(path);StatusText.Text="Проект сохранён: "+path;return true;
         }
         catch(Exception ex){Error(ex);return false;}
@@ -42,7 +42,7 @@ public partial class MainWindow
         {
             var p=Storage.LoadProject(path);var nextSource=Imaging.Decode(p.ImagePng);Imaging.ValidateCrop(p.Crop,nextSource.PixelWidth,nextSource.PixelHeight);
             var nextCatalog=new RecipeCatalog();nextCatalog.Import(p.ImportedRecipes);
-            if(p.Palette.Any(s=>!nextCatalog.Contains(s.Recipe)))throw new FormatException("В проекте есть рецепт без исходной таблицы.");
+            if(p.Palette.Any(s=>!nextCatalog.Contains(s.Recipe)))throw new FormatException("В проекте есть рецепт без подтверждённого источника или проверенного расчёта.");
             var wc=p.WorkCrop??p.Crop;var active=p.ActiveOptions??p.Options;Draft? next=null;System.Windows.Media.Imaging.BitmapSource? image=null;
             if(p.WorkSide>0)
             {
@@ -57,7 +57,7 @@ public partial class MainWindow
             }
             source=nextSource;sourcePng=p.ImagePng;sourceName=p.SourceName;workImage=image;workCrop=wc;activeOptions=active;catalog=nextCatalog;draft=next;undo.Clear();selectedPixels=[];selectedPixel=-1;
             suppress=true;CropCanvas.SetSource(source,p.Crop);suppress=false;ApplyOptions(p.Options);needsGenerate=p.NeedsGenerate;projectPath=path;dirty=false;Title="Paletica Studio — "+Path.GetFileName(path);
-            SourceInfo.Text=$"{sourceName}\n{source.PixelWidth} × {source.PixelHeight} px";CatalogInfo.Text=$"{catalog.Rows.Count} подтверждённых рецептов.";RefreshAll();if(draft!=null)ShowResult("result");else ShowCrop();ProgressText.Text="Проект открыт. Можно продолжать правки.";
+            SourceInfo.Text=$"{sourceName}\n{source.PixelWidth} × {source.PixelHeight} px";CatalogInfo.Text=$"{catalog.Rows.Count} рецептов из таблиц + расчёт новых смесей.";RefreshAll();if(draft!=null)ShowResult("result");else ShowCrop();ProgressText.Text="Проект открыт. Можно продолжать правки.";
         });
     }
     GitPublication? publication;

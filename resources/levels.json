@@ -2208,7 +2208,7 @@
     },
     {
       "id": "hands_008",
-      "number": 8,
+      "number": 9,
       "image": {
         "url": "images/hands_008.json",
         "sha256": "49808ae2b18f4f0189d9ee83a915662b8f90a26000ef6d6706a19b44b3cce4bf",
@@ -2551,7 +2551,7 @@
     },
     {
       "id": "level_009",
-      "number": 9,
+      "number": 8,
       "image": {
         "url": "images/level_009.json",
         "sha256": "61899084dc47cf9e965c80a95dcb1d025ab3a50cc12566c7167ef570f39cbbe1",

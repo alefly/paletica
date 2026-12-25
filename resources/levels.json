@@ -23500,6 +23500,384 @@
           ]
         }
       ]
+    },
+    {
+      "id": "level_056",
+      "number": 56,
+      "image": {
+        "url": "images/level_056.json",
+        "sha256": "61c14815e01e973a1159df5a25c8f76abb5da0c5bb4e0cb8fd440a67a4db1c1d",
+        "bytes": 262227
+      },
+      "colors": [
+        {
+          "id": "s01",
+          "target": "#1A459D",
+          "pigments": [
+            "violet",
+            "ultramarine",
+            "phthalo_blue",
+            "phthalo_green"
+          ],
+          "recipe": [
+            3,
+            19,
+            1,
+            1
+          ],
+          "regions": [
+            "s01_a00_w0",
+            "s01_a00_w2",
+            "s01_a01_w2",
+            "s01_a02_w1",
+            "s01_a02_w2",
+            "s01_a03_w1",
+            "s01_a03_w2",
+            "s01_a04_w0",
+            "s01_a04_w1",
+            "s01_a04_w2",
+            "s01_a05_w0",
+            "s01_a05_w1",
+            "s01_a05_w2",
+            "s01_a06_w0",
+            "s01_a06_w1",
+            "s01_a06_w2"
+          ]
+        },
+        {
+          "id": "s02",
+          "target": "#D9D9DA",
+          "pigments": [
+            "white",
+            "black"
+          ],
+          "recipe": [
+            29,
+            1
+          ],
+          "regions": [
+            "s02_a00_w0",
+            "s02_a00_w1",
+            "s02_a00_w2",
+            "s02_a01_w0",
+            "s02_a01_w1",
+            "s02_a01_w2",
+            "s02_a02_w2",
+            "s02_a03_w0",
+            "s02_a03_w2",
+            "s02_a04_w0",
+            "s02_a04_w2",
+            "s02_a05_w2",
+            "s02_a06_w0",
+            "s02_a06_w1",
+            "s02_a06_w2"
+          ]
+        },
+        {
+          "id": "s03",
+          "target": "#E7D8BC",
+          "pigments": [
+            "white",
+            "yellow",
+            "violet"
+          ],
+          "recipe": [
+            28,
+            1,
+            1
+          ],
+          "regions": [
+            "s03_a00_w0",
+            "s03_a00_w2",
+            "s03_a01_w0",
+            "s03_a01_w2",
+            "s03_a02_w2",
+            "s03_a03_w0",
+            "s03_a03_w1",
+            "s03_a03_w2",
+            "s03_a04_w0",
+            "s03_a04_w2",
+            "s03_a05_w0",
+            "s03_a05_w2",
+            "s03_a06_w0",
+            "s03_a06_w2"
+          ]
+        },
+        {
+          "id": "s04",
+          "target": "#414377",
+          "pigments": [
+            "magenta",
+            "violet",
+            "phthalo_blue",
+            "cerulean",
+            "phthalo_green"
+          ],
+          "recipe": [
+            10,
+            1,
+            5,
+            8,
+            5
+          ],
+          "regions": [
+            "s04_a00_w0",
+            "s04_a00_w1",
+            "s04_a00_w2",
+            "s04_a01_w0",
+            "s04_a01_w1",
+            "s04_a02_w0",
+            "s04_a02_w1",
+            "s04_a02_w2",
+            "s04_a03_w0",
+            "s04_a03_w1",
+            "s04_a03_w2",
+            "s04_a04_w0",
+            "s04_a04_w1",
+            "s04_a04_w2",
+            "s04_a05_w0",
+            "s04_a05_w1",
+            "s04_a05_w2",
+            "s04_a06_w0",
+            "s04_a06_w1",
+            "s04_a06_w2"
+          ]
+        },
+        {
+          "id": "s05",
+          "target": "#FCC663",
+          "pigments": [
+            "white",
+            "yellow",
+            "orange"
+          ],
+          "recipe": [
+            20,
+            3,
+            6
+          ],
+          "regions": [
+            "s05_a00_w0",
+            "s05_a00_w1",
+            "s05_a00_w2",
+            "s05_a01_w0",
+            "s05_a01_w1",
+            "s05_a01_w2",
+            "s05_a02_w1",
+            "s05_a02_w2",
+            "s05_a03_w1",
+            "s05_a03_w2",
+            "s05_a04_w1",
+            "s05_a05_w1",
+            "s05_a06_w0",
+            "s05_a06_w1",
+            "s05_a06_w2"
+          ]
+        },
+        {
+          "id": "s06",
+          "target": "#59353F",
+          "pigments": [
+            "orange",
+            "red",
+            "magenta",
+            "ultramarine",
+            "black"
+          ],
+          "recipe": [
+            4,
+            6,
+            9,
+            10,
+            1
+          ],
+          "regions": [
+            "s06_a00_w0",
+            "s06_a00_w1",
+            "s06_a00_w2",
+            "s06_a01_w2",
+            "s06_a02_w1",
+            "s06_a02_w2",
+            "s06_a03_w1",
+            "s06_a03_w2",
+            "s06_a04_w0",
+            "s06_a04_w1",
+            "s06_a04_w2",
+            "s06_a05_w0",
+            "s06_a05_w2",
+            "s06_a06_w1",
+            "s06_a06_w2"
+          ]
+        },
+        {
+          "id": "s07",
+          "target": "#2E2B48",
+          "pigments": [
+            "magenta",
+            "ultramarine",
+            "phthalo_blue",
+            "black"
+          ],
+          "recipe": [
+            7,
+            1,
+            7,
+            14
+          ],
+          "regions": [
+            "s07_a00_w0",
+            "s07_a00_w1",
+            "s07_a00_w2",
+            "s07_a01_w1",
+            "s07_a01_w2",
+            "s07_a02_w0",
+            "s07_a02_w1",
+            "s07_a02_w2",
+            "s07_a03_w0",
+            "s07_a03_w1",
+            "s07_a03_w2",
+            "s07_a04_w1",
+            "s07_a04_w2",
+            "s07_a05_w2",
+            "s07_a06_w0",
+            "s07_a06_w1",
+            "s07_a06_w2"
+          ]
+        },
+        {
+          "id": "s08",
+          "target": "#E02C25",
+          "pigments": [
+            "white",
+            "yellow",
+            "red",
+            "magenta"
+          ],
+          "recipe": [
+            1,
+            1,
+            22,
+            3
+          ],
+          "regions": [
+            "s08_a00_w0",
+            "s08_a00_w1",
+            "s08_a00_w2",
+            "s08_a03_w2",
+            "s08_a04_w2",
+            "s08_a05_w2",
+            "s08_a06_w0",
+            "s08_a06_w1",
+            "s08_a06_w2"
+          ]
+        },
+        {
+          "id": "s09",
+          "target": "#EDA66C",
+          "pigments": [
+            "white",
+            "lemon",
+            "orange",
+            "magenta",
+            "violet"
+          ],
+          "recipe": [
+            20,
+            2,
+            6,
+            1,
+            1
+          ],
+          "regions": [
+            "s09_a00_w0",
+            "s09_a00_w1",
+            "s09_a02_w2",
+            "s09_a03_w0",
+            "s09_a03_w2",
+            "s09_a04_w0",
+            "s09_a04_w2",
+            "s09_a05_w0",
+            "s09_a06_w0",
+            "s09_a06_w1"
+          ]
+        },
+        {
+          "id": "s10",
+          "target": "#919CBB",
+          "pigments": [
+            "white",
+            "magenta",
+            "cerulean",
+            "black"
+          ],
+          "recipe": [
+            15,
+            1,
+            3,
+            2
+          ],
+          "regions": [
+            "s10_a00_w1",
+            "s10_a06_w0",
+            "s10_a06_w1"
+          ]
+        },
+        {
+          "id": "s11",
+          "target": "#982E33",
+          "pigments": [
+            "orange",
+            "red",
+            "magenta",
+            "black"
+          ],
+          "recipe": [
+            4,
+            8,
+            11,
+            3
+          ],
+          "regions": [
+            "s11_a00_w0",
+            "s11_a00_w1",
+            "s11_a03_w1",
+            "s11_a04_w0",
+            "s11_a05_w0",
+            "s11_a06_w0",
+            "s11_a06_w1"
+          ]
+        },
+        {
+          "id": "s12",
+          "target": "#956D4F",
+          "pigments": [
+            "white",
+            "lemon",
+            "yellow",
+            "violet",
+            "black"
+          ],
+          "recipe": [
+            2,
+            8,
+            4,
+            15,
+            1
+          ],
+          "regions": [
+            "s12_a00_w0",
+            "s12_a00_w1",
+            "s12_a01_w0",
+            "s12_a02_w0",
+            "s12_a03_w0",
+            "s12_a03_w1",
+            "s12_a04_w1",
+            "s12_a05_w0",
+            "s12_a06_w0",
+            "s12_a06_w1"
+          ]
+        }
+      ]
     }
   ],
   "archivedLevelIds": [
